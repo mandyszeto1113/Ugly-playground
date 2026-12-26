@@ -1,0 +1,3511 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#9bd67c" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%2391cf70'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle'%3E%F0%9F%8C%B3%3C/text%3E%3C/svg%3E" />
+  <title>晴空視覺莊園 · Sunny Vision Park</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    .vp-root {
+      --vp-ink: #3d2c1e;
+      --vp-ink-soft: #6e5540;
+      --vp-cream: #fffaf0;
+      --vp-cream-warm: #f7eed9;
+      --vp-wood: #a87645;
+      --vp-wood-dark: #7a4f28;
+      --vp-wood-light: #d7ab76;
+      --vp-leaf: #56a85c;
+      --vp-leaf-dark: #387c3e;
+      --vp-sky: #8ad3f5;
+      --vp-gold: #f5b93b;
+      --vp-gold-dark: #c98617;
+      --vp-peach: #f6a082;
+      --vp-indigo: #4b5ca8;
+      --vp-danger: #d9534f;
+      font-family: "PingFang TC", "Noto Sans TC", "Hiragino Sans", "Microsoft JhengHei", ui-rounded, system-ui, -apple-system, sans-serif;
+      color: var(--vp-ink);
+      background: #91cf70;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #91cf70;
+    }
+
+    /* Storybook soft wood/cream buttons */
+    .vp-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: 9999px;
+      font-weight: 700;
+      font-size: 14px;
+      line-height: 1.2;
+      cursor: pointer;
+      transition: transform 0.12s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.12s ease, background-color 0.15s ease;
+      border: 2.5px solid var(--vp-wood-dark);
+      background: var(--vp-cream);
+      color: var(--vp-ink);
+      box-shadow: 0 3px 0 var(--vp-wood-dark), 0 6px 12px rgba(61, 44, 30, 0.14);
+      white-space: nowrap;
+    }
+    .vp-btn:hover { transform: translateY(-1px); }
+    .vp-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--vp-wood-dark); }
+    .vp-btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+
+    .vp-btn-green {
+      background: linear-gradient(180deg, #74c973 0%, #56a85c 100%);
+      color: #ffffff;
+      border-color: #2f6b34;
+      box-shadow: 0 3px 0 #2f6b34, 0 6px 14px rgba(47, 107, 52, 0.25);
+    }
+    .vp-btn-gold {
+      background: linear-gradient(180deg, #ffda6e 0%, #f5b93b 100%);
+      color: #4b2d07;
+      border-color: #9e6710;
+      box-shadow: 0 3px 0 #9e6710, 0 6px 14px rgba(158, 103, 16, 0.22);
+    }
+    .vp-btn-wood {
+      background: linear-gradient(180deg, #9d6838 0%, #7d4e24 100%);
+      color: #ffffff;
+      border-color: #543214;
+      box-shadow: 0 3px 0 #543214;
+    }
+    .vp-btn-indigo {
+      background: linear-gradient(180deg, #6879c9 0%, #4858a1 100%);
+      color: #ffffff;
+      border-color: #2c3870;
+      box-shadow: 0 3px 0 #2c3870;
+    }
+    .vp-btn-danger {
+      background: linear-gradient(180deg, #ef7a76 0%, #d4524e 100%);
+      color: #ffffff;
+      border-color: #8c2a27;
+      box-shadow: 0 3px 0 #8c2a27;
+    }
+    .vp-btn-active {
+      background: linear-gradient(180deg, #ffda6e 0%, #f5b93b 100%);
+      border-color: #8c5a0d;
+      color: #4a2d06;
+    }
+
+    .vp-panel {
+      background: var(--vp-cream);
+      border: 4px solid var(--vp-wood);
+      box-shadow: 0 0 0 2px var(--vp-wood-dark), 0 18px 40px rgba(40, 26, 12, 0.32), inset 0 2px 0 rgba(255,255,255,0.85);
+      border-radius: 26px;
+    }
+
+    .vp-hud-pill {
+      background: rgba(255, 250, 240, 0.94);
+      border: 2.5px solid var(--vp-wood);
+      box-shadow: 0 3px 0 rgba(122, 79, 40, 0.5), 0 6px 14px rgba(40, 26, 12, 0.14);
+      border-radius: 9999px;
+      color: var(--vp-ink);
+    }
+
+    .vp-card {
+      background: #ffffff;
+      border: 2.5px solid #e2cfa9;
+      border-radius: 18px;
+      box-shadow: 0 3px 0 #dec699;
+    }
+
+    /* Animated gentle bounce for proximity bubble */
+    @keyframes vpBob {
+      0%, 100% { transform: translate(-50%, -100%) translateY(0); }
+      50% { transform: translate(-50%, -100%) translateY(-6px); }
+    }
+    .vp-prompt-bob {
+      animation: vpBob 1.3s ease-in-out infinite;
+    }
+
+    @keyframes vpPop {
+      0% { transform: scale(0.75); opacity: 0; }
+      70% { transform: scale(1.06); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .vp-pop { animation: vpPop 0.24s cubic-bezier(0.22, 1, 0.36, 1); }
+
+    @keyframes vpWobble {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+    .vp-wobble { animation: vpWobble 0.28s ease-in-out; }
+
+    /* Custom rounded scrollbar inside modals */
+    .vp-scroll::-webkit-scrollbar { width: 8px; height: 8px; }
+    .vp-scroll::-webkit-scrollbar-track { background: #f3e8d0; border-radius: 99px; }
+    .vp-scroll::-webkit-scrollbar-thumb { background: #c7a270; border-radius: 99px; }
+
+    /* Allow selection inside form inputs */
+    input, textarea, select {
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    /* Modal backdrop */
+    .vp-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      background: rgba(54, 42, 24, 0.45);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    /* Tile hover/active states */
+    .vp-game-tile {
+      min-height: 76px;
+      border-radius: 18px;
+      border: 3px solid #dfc89e;
+      background: #fffdf7;
+      box-shadow: 0 4px 0 #d4b988;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.1s ease, border-color 0.12s ease, background-color 0.12s ease;
+    }
+    .vp-game-tile:hover { transform: translateY(-2px); border-color: #b78a56; }
+    .vp-game-tile:active { transform: translateY(2px); box-shadow: 0 1px 0 #d4b988; }
+    .vp-game-tile.is-found {
+      background: #e3f7e1;
+      border-color: #56a85c;
+      box-shadow: 0 2px 0 #3d8442;
+      pointer-events: none;
+    }
+    .vp-game-tile.is-selected {
+      background: #fff3c4;
+      border-color: #e6a222;
+      box-shadow: 0 3px 0 #b87c0d;
+    }
+    .vp-game-tile.is-wrong {
+      background: #fde5e4;
+      border-color: #d9534f;
+    }
+    .vp-game-tile.is-lit {
+      background: #fff2a8 !important;
+      border-color: #f0a51d !important;
+      transform: scale(1.06);
+      box-shadow: 0 0 0 5px rgba(245, 185, 59, 0.45), 0 4px 0 #c98617;
+    }
+
+    /* Optical sliders */
+    input[type="range"].vp-slider {
+      height: 8px;
+      border-radius: 99px;
+      accent-color: #56a85c;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body class="vp-root">
+  <div id="app" class="relative w-full h-full overflow-hidden">
+    <!-- Full-viewport Overworld Canvas -->
+    <canvas id="parkCanvas" class="block w-full h-full" style="touch-action: none;"></canvas>
+
+    <!-- Top HUD Bar -->
+    <header class="pointer-events-none fixed top-0 left-0 right-0 z-20 flex flex-wrap items-center justify-between gap-2 p-2.5 sm:p-3.5">
+      <div class="pointer-events-auto flex flex-wrap items-center gap-2">
+        <div class="vp-hud-pill flex items-center gap-2 px-3.5 py-1.5 min-h-[44px]">
+          <span class="text-xl leading-none" aria-hidden="true">🌳</span>
+          <span class="font-extrabold text-sm sm:text-base tracking-wide text-[#4a321b]">晴空視覺莊園</span>
+        </div>
+        <div class="vp-hud-pill flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] text-sm font-bold">
+          <span aria-hidden="true">🐻</span>
+          <span id="hudChildName">小晴</span>
+        </div>
+        <div class="vp-hud-pill flex items-center gap-1.5 px-3.5 py-1.5 min-h-[44px] text-sm font-extrabold text-[#7d4e07]" style="background:#fff6d6;border-color:#d49725;">
+          <span aria-hidden="true">🪙</span>
+          <span id="hudCoins" class="tabular-nums">60</span>
+        </div>
+        <div class="vp-hud-pill hidden sm:flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] text-xs font-bold text-[#386b3a]" style="background:#ecfbe9;border-color:#72b073;">
+          <span aria-hidden="true">⭐</span>
+          <span>今日 <strong id="hudTodayCount" class="tabular-nums">0</strong> 場</span>
+        </div>
+      </div>
+
+      <div class="pointer-events-auto flex items-center gap-2">
+        <button id="btnDecorToggle" class="vp-btn vp-btn-wood text-xs sm:text-sm px-3 sm:px-4" aria-label="佈置莊園">
+          <span aria-hidden="true">🪑</span>
+          <span id="decorToggleLabel">佈置莊園</span>
+        </button>
+        <button id="btnMute" class="vp-btn px-3 min-w-[44px]" aria-label="切換音效" title="切換音效">
+          <span id="muteIcon" aria-hidden="true">🔊</span>
+        </button>
+        <button id="btnOptometrist" class="vp-btn vp-btn-indigo text-xs sm:text-sm px-3 sm:px-4" aria-label="視光師專區">
+          <span aria-hidden="true">👩‍⚕️</span>
+          <span>視光師專區</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Proximity Doorway Prompt Bubble (positioned over canvas) -->
+    <button id="doorPrompt" class="hidden fixed z-20 vp-btn vp-btn-gold vp-prompt-bob text-sm px-4 shadow-xl" style="min-height:46px;">
+      <span>✨ 進入</span>
+      <span id="doorPromptName"></span>
+    </button>
+
+    <!-- Bottom Helper Pill (fades after first move) -->
+    <div id="helperPill" class="pointer-events-none fixed bottom-4 left-1/2 -translate-x-1/2 z-10 transition-opacity duration-700">
+      <div class="vp-hud-pill px-4 py-2 text-xs sm:text-sm font-bold text-[#5a412c] whitespace-nowrap">
+        點擊草地或方向鍵散步，點選店舖開始視覺訓練！
+      </div>
+    </div>
+
+    <!-- Decoration Mode Bottom Dock -->
+    <div id="decorDock" class="hidden fixed bottom-2.5 left-1/2 -translate-x-1/2 z-20 w-[calc(100%-20px)] max-w-[920px]">
+      <div class="vp-panel p-2.5 sm:p-3 flex flex-col gap-2">
+        <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+          <div class="flex items-center gap-2 text-xs sm:text-sm font-bold">
+            <span class="px-2.5 py-1 rounded-full bg-[#e6f7df] border border-[#72b073] text-[#2e6330]">佈置模式</span>
+            <span id="decorStatusText" class="text-[#6e5540]">點選下方傢俬，再點草地上的綠色格子擺放！</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="btnDecorStoreSelected" class="hidden vp-btn vp-btn-danger text-xs px-3 min-h-[38px]">
+              收回背包
+            </button>
+            <button id="btnDecorDone" class="vp-btn vp-btn-green text-xs sm:text-sm px-4 min-h-[40px]">
+              ✓ 完成佈置
+            </button>
+          </div>
+        </div>
+        <div id="decorInventoryStrip" class="vp-scroll flex items-center gap-2 overflow-x-auto pb-1 px-1 min-h-[82px]"></div>
+      </div>
+    </div>
+
+    <!-- In-app Toast Notification -->
+    <div id="toast" class="pointer-events-none fixed top-20 left-1/2 -translate-x-1/2 z-[90] opacity-0 transition-all duration-300 -translate-y-2">
+      <div id="toastInner" class="vp-hud-pill px-5 py-2.5 text-sm font-extrabold flex items-center gap-2 shadow-xl"></div>
+    </div>
+
+    <!-- Modal Layer -->
+    <div id="modalLayer"></div>
+  </div>
+
+  <script>
+  (() => {
+    "use strict";
+
+    // =========================================================================
+    // 1. CONSTANTS & DEFAULT STATE
+    // =========================================================================
+    const STORAGE_KEY = "sunny_vision_park_v1";
+    const LOGICAL_W = 1280;
+    const LOGICAL_H = 800;
+
+    // Central decoratable garden lawn grid (10 cols x 5 rows of 54x54)
+    const GRID = {
+      cols: 10,
+      rows: 5,
+      cell: 54,
+      x: 370, // (1280 - 540)/2
+      y: 280,
+    };
+
+    const SHOPS = [
+      {
+        id: "grocery",
+        name: "松果雜貨店",
+        subtitle: "視覺搜尋與辨識",
+        icon: "🌰",
+        x: 210, y: 235, w: 172, h: 120,
+        doorX: 210, doorY: 315,
+        standX: 210, standY: 348,
+        roofMain: "#e07a5f", roofLight: "#f2a089", roofDark: "#b5563e",
+        awningA: "#fffaf0", awningB: "#e07a5f",
+        wall: "#fff4de", signBg: "#8a562d",
+        badgeColor: "#fce3da",
+        collide: { x: 118, y: 155, w: 184, h: 155 },
+      },
+      {
+        id: "bakery",
+        name: "暖暖麵包店",
+        subtitle: "視覺記憶與空間",
+        icon: "🥐",
+        x: 1070, y: 235, w: 172, h: 120,
+        doorX: 1070, doorY: 315,
+        standX: 1070, standY: 348,
+        roofMain: "#f0ad5e", roofLight: "#f8cc93", roofDark: "#c78234",
+        awningA: "#fffaf0", awningB: "#f0ad5e",
+        wall: "#fff8ea", signBg: "#8a562d",
+        badgeColor: "#fdf0d8",
+        collide: { x: 978, y: 155, w: 184, h: 155 },
+      },
+      {
+        id: "optics",
+        name: "星光眼鏡屋",
+        subtitle: "紅藍／紅綠雙眼訓練",
+        icon: "👓",
+        x: 210, y: 570, w: 172, h: 120,
+        doorX: 210, doorY: 650,
+        standX: 210, standY: 682,
+        roofMain: "#5368b8", roofLight: "#7c90d8", roofDark: "#37488a",
+        awningA: "#eef2ff", awningB: "#5368b8",
+        wall: "#f5f7ff", signBg: "#333f70",
+        badgeColor: "#e2e7fb",
+        collide: { x: 118, y: 490, w: 184, h: 155 },
+      },
+      {
+        id: "furniture",
+        name: "橡木傢俬店",
+        subtitle: "購買傢俬佈置莊園",
+        icon: "🪑",
+        x: 1045, y: 540, w: 172, h: 120,
+        doorX: 1045, doorY: 620,
+        standX: 1045, standY: 650,
+        roofMain: "#63a375", roofLight: "#8cc49a", roofDark: "#417a52",
+        awningA: "#fffaf0", awningB: "#63a375",
+        wall: "#f7f4e9", signBg: "#5d4a2b",
+        badgeColor: "#e1f3e5",
+        collide: { x: 953, y: 460, w: 184, h: 155 },
+      },
+    ];
+
+    const POND = { cx: 1185, cy: 710, rx: 92, ry: 58 };
+
+    // 18 Furniture Items across 3 categories
+    const FURNITURE = [
+      { id: "tulip_bed", name: "鬱金香花圃", cat: "plant", price: 25, desc: "粉紅與黃色的春日花圃" },
+      { id: "sunflower_pot", name: "向日葵花盆", cat: "plant", price: 30, desc: "朝向陽光微笑的大花" },
+      { id: "wooden_sign", name: "木頭路標", cat: "decor", price: 30, desc: "指引方向的莊園小木牌" },
+      { id: "mushroom_stool", name: "蘑菇小圓凳", cat: "furniture", price: 35, desc: "可愛紅點點蘑菇座位" },
+      { id: "wood_bench", name: "橡木長椅", cat: "furniture", price: 40, desc: "適合散步時歇歇腳" },
+      { id: "balloon_bunch", name: "彩虹氣球束", cat: "decor", price: 45, desc: "隨微風輕輕搖曳" },
+      { id: "garden_lamp", name: "暖光庭園燈", cat: "decor", price: 45, desc: "柔和溫馨的復古路燈" },
+      { id: "picnic_mat", name: "野餐格子墊", cat: "furniture", price: 50, desc: "擺著點心與草莓的餐墊" },
+      { id: "scarecrow", name: "微笑稻草人", cat: "decor", price: 55, desc: "守護花草的可愛朋友" },
+      { id: "sakura_tree", name: "粉櫻小樹", cat: "plant", price: 60, desc: "開滿粉嫩花瓣的櫻花樹" },
+      { id: "duck_statue", name: "小鴨水池雕像", cat: "decor", price: 65, desc: "圓滾滾的小黃鴨擺設" },
+      { id: "pinwheel", name: "彩色大風車", cat: "decor", price: 70, desc: "呼啦呼啦轉個不停" },
+      { id: "tea_table", name: "下午茶圓桌", cat: "furniture", price: 75, desc: "配兩張小椅與花茶壺" },
+      { id: "wooden_swing", name: "花園木鞦韆", cat: "furniture", price: 80, desc: "掛著藤蔓的雙人鞦韆" },
+      { id: "cat_bed", name: "打盹貓咪窩", cat: "furniture", price: 85, desc: "有隻橘貓正在呼呼大睡" },
+      { id: "cozy_tent", name: "條紋露營帳", cat: "furniture", price: 95, desc: "藏著星星的童話小帳篷" },
+      { id: "stone_fountain", name: "白石小噴泉", cat: "decor", price: 110, desc: "叮咚作響的清涼水花" },
+      { id: "wishing_well", name: "星光許願井", cat: "decor", price: 120, desc: "莊園最閃亮的鎮園之寶" },
+    ];
+
+    const FURNITURE_MAP = Object.fromEntries(FURNITURE.map((f) => [f.id, f]));
+
+    const ANAGLYPH_PRESETS = {
+      rg_white: { label: "紅綠 · 白底", bgMode: "white", eyeAColor: "#ff1e1e", eyeBColor: "#00b53a" },
+      rb_white: { label: "紅藍 · 白底", bgMode: "white", eyeAColor: "#ff1e1e", eyeBColor: "#0088ff" },
+      rg_black: { label: "紅綠 · 黑底", bgMode: "black", eyeAColor: "#ff2a2a", eyeBColor: "#00e64d" },
+      rb_black: { label: "紅藍 · 黑底", bgMode: "black", eyeAColor: "#ff2a2a", eyeBColor: "#24a0ff" },
+    };
+
+    const GAME_LABELS = {
+      grocery: "松果雜貨店",
+      bakery: "暖暖麵包店",
+      optics: "星光眼鏡屋",
+    };
+
+    const MODE_LABELS = {
+      grocery: { mixed: "綜合練習", search: "視覺搜尋", odd: "火眼金睛找不同", direction: "方向視標辨識" },
+      bakery: { spatial: "空間位置記憶", sequence: "順序記憶", mixed: "綜合記憶" },
+      optics: { catch: "星光套圈圈", match: "雙眼找配對" },
+    };
+
+    function createDefaultState() {
+      return {
+        profile: { childName: "小晴", avatarStyle: "bear", coins: 60 },
+        inventory: { tulip_bed: 1, wood_bench: 1 },
+        placedItems: [],
+        optometristPin: "1234",
+        muted: false,
+        settings: {
+          grocery: { level: 2, rounds: 6, mode: "mixed", targetSize: "medium" },
+          bakery: { level: 2, rounds: 5, mode: "spatial", showTimeSec: 0 },
+          optics: {
+            level: 2, rounds: 6, mode: "catch",
+            preset: "rg_white", bgMode: "white",
+            eyeAColor: "#ff1e1e", eyeBColor: "#00b53a",
+            swapEyes: false, dominantContrast: 100,
+          },
+        },
+        records: [],
+      };
+    }
+
+    function loadState() {
+      const def = createDefaultState();
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return def;
+        const parsed = JSON.parse(raw);
+        return {
+          ...def,
+          ...parsed,
+          profile: { ...def.profile, ...(parsed.profile || {}) },
+          inventory: { ...(parsed.inventory || {}) },
+          placedItems: Array.isArray(parsed.placedItems) ? parsed.placedItems : [],
+          settings: {
+            grocery: { ...def.settings.grocery, ...(parsed.settings?.grocery || {}) },
+            bakery: { ...def.settings.bakery, ...(parsed.settings?.bakery || {}) },
+            optics: { ...def.settings.optics, ...(parsed.settings?.optics || {}) },
+          },
+          records: Array.isArray(parsed.records) ? parsed.records : [],
+        };
+      } catch {
+        return def;
+      }
+    }
+
+    let state = loadState();
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+      updateHUD();
+    }
+
+    // =========================================================================
+    // 2. UTILITIES & SOUND SYNTHESIS (WEB AUDIO API)
+    // =========================================================================
+    function esc(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function clamp(v, min, max) { return Math.max(min, Math.min(max, v)); }
+    function rand(min, max) { return min + Math.random() * (max - min); }
+    function randInt(min, max) { return Math.floor(rand(min, max + 1)); }
+    function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function hexToRgb(hex) {
+      const h = (hex || "#000000").replace("#", "");
+      const full = h.length === 3 ? h.split("").map((c) => c + c).join("") : h;
+      const n = parseInt(full, 16) || 0;
+      return { r: (n >> 16) & 255, g: (n >> 8) & 255, b: n & 255 };
+    }
+    function rgbToHex(r, g, b) {
+      const h = (x) => clamp(Math.round(x), 0, 255).toString(16).padStart(2, "0");
+      return "#" + h(r) + h(g) + h(b);
+    }
+    function applyContrast(fgHex, bgHex, pct) {
+      const t = clamp(pct / 100, 0.25, 1);
+      const fg = hexToRgb(fgHex);
+      const bg = hexToRgb(bgHex);
+      return rgbToHex(
+        bg.r + (fg.r - bg.r) * t,
+        bg.g + (fg.g - bg.g) * t,
+        bg.b + (fg.b - bg.b) * t
+      );
+    }
+
+    function getEffectiveOpticsColors() {
+      const o = state.settings.optics;
+      const bgHex = o.bgMode === "black" ? "#000000" : "#ffffff";
+      const rawA = o.eyeAColor || "#ff1e1e";
+      const rawB = o.eyeBColor || "#00b53a";
+      // Dominant contrast balance attenuates the dominant/control eye color toward bg
+      const attA = applyContrast(rawA, bgHex, o.dominantContrast ?? 100);
+      if (o.swapEyes) {
+        return { bgHex, promptColor: rawB, targetColor: attA, rawA, rawB };
+      }
+      return { bgHex, promptColor: attA, targetColor: rawB, rawA, rawB };
+    }
+
+    function sameDay(tsA, tsB) {
+      const a = new Date(tsA), b = new Date(tsB);
+      return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
+    }
+
+    function formatTime(ts) {
+      const d = new Date(ts);
+      const p = (n) => String(n).padStart(2, "0");
+      return `${d.getMonth() + 1}/${d.getDate()} ${p(d.getHours())}:${p(d.getMinutes())}`;
+    }
+
+    let toastTimer = null;
+    function showToast(msg, icon = "✨") {
+      const el = document.getElementById("toast");
+      const inner = document.getElementById("toastInner");
+      inner.innerHTML = `<span>${icon}</span><span>${esc(msg)}</span>`;
+      el.classList.remove("opacity-0", "-translate-y-2");
+      el.classList.add("opacity-100", "translate-y-0");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.add("opacity-0", "-translate-y-2");
+        el.classList.remove("opacity-100", "translate-y-0");
+      }, 2200);
+    }
+
+    // Gentle Cozy Sound Synthesizer
+    const AudioFX = {
+      ctx: null,
+      unlock() {
+        if (!this.ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return;
+          try { this.ctx = new AC(); } catch { return; }
+        }
+        if (this.ctx.state === "suspended") {
+          this.ctx.resume().catch(() => {});
+        }
+      },
+      tone(freq, dur = 0.12, type = "sine", vol = 0.08, delay = 0) {
+        if (state.muted) return;
+        this.unlock();
+        if (!this.ctx) return;
+        try {
+          const t = this.ctx.currentTime + delay;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, t);
+          gain.gain.setValueAtTime(0.0001, t);
+          gain.gain.exponentialRampToValueAtTime(vol, t + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(t);
+          osc.stop(t + dur + 0.02);
+        } catch {}
+      },
+      click() { this.tone(420, 0.06, "triangle", 0.07); },
+      place() {
+        this.tone(330, 0.08, "triangle", 0.09);
+        this.tone(495, 0.11, "sine", 0.08, 0.05);
+      },
+      correct() {
+        this.tone(523.25, 0.12, "triangle", 0.09, 0);
+        this.tone(659.25, 0.14, "triangle", 0.09, 0.07);
+        this.tone(783.99, 0.2, "sine", 0.09, 0.14);
+      },
+      coin() {
+        this.tone(987.77, 0.1, "sine", 0.08, 0);
+        this.tone(1318.51, 0.22, "sine", 0.08, 0.08);
+      },
+      wrong() {
+        this.tone(240, 0.12, "sine", 0.06, 0);
+        this.tone(205, 0.16, "sine", 0.06, 0.09);
+      },
+      fanfare() {
+        [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+          this.tone(f, 0.28, "triangle", 0.09, i * 0.09);
+        });
+      },
+      note(idx) {
+        const notes = [293.66, 329.63, 392.0, 440.0, 523.25, 587.33];
+        this.tone(notes[idx % notes.length], 0.22, "triangle", 0.09);
+      },
+    };
+
+    window.addEventListener("pointerdown", () => AudioFX.unlock(), { once: true });
+    window.addEventListener("keydown", () => AudioFX.unlock(), { once: true });
+
+    // =========================================================================
+    // 3. FURNITURE VECTOR RENDERER (shared between Park Canvas & Shop Cards)
+    // =========================================================================
+    function drawFurnitureItem(ctx, id, cx, cy, s = 1, time = 0) {
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.scale(s, s);
+      // Soft contact shadow
+      ctx.fillStyle = "rgba(56, 46, 26, 0.18)";
+      ctx.beginPath();
+      ctx.ellipse(0, 12, 20, 7.5, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      const sway = Math.sin(time * 2.2 + cx * 0.02) * 0.04;
+
+      switch (id) {
+        case "tulip_bed": {
+          ctx.fillStyle = "#8a5a32";
+          roundRectPath(ctx, -22, 0, 44, 14, 5); ctx.fill();
+          ctx.fillStyle = "#5f3d21";
+          roundRectPath(ctx, -19, 2, 38, 8, 4); ctx.fill();
+          const colors = ["#ff7ea5", "#ffd34d", "#ff9068", "#ff7ea5"];
+          [-13, -4.5, 4.5, 13].forEach((tx, i) => {
+            ctx.strokeStyle = "#48964c"; ctx.lineWidth = 2.6;
+            ctx.beginPath(); ctx.moveTo(tx, 6); ctx.lineTo(tx, -8 + (i % 2) * 2); ctx.stroke();
+            ctx.fillStyle = colors[i];
+            ctx.beginPath(); ctx.arc(tx, -10 + (i % 2) * 2, 5.2, 0, Math.PI); ctx.fill();
+            ctx.beginPath();
+            ctx.moveTo(tx - 5.2, -10 + (i % 2) * 2);
+            ctx.lineTo(tx - 3, -15 + (i % 2) * 2);
+            ctx.lineTo(tx, -11 + (i % 2) * 2);
+            ctx.lineTo(tx + 3, -15 + (i % 2) * 2);
+            ctx.lineTo(tx + 5.2, -10 + (i % 2) * 2);
+            ctx.fill();
+          });
+          break;
+        }
+        case "sunflower_pot": {
+          ctx.fillStyle = "#c96f4b";
+          ctx.beginPath(); ctx.moveTo(-11, -1); ctx.lineTo(11, -1); ctx.lineTo(8, 13); ctx.lineTo(-8, 13); ctx.closePath(); ctx.fill();
+          ctx.fillStyle = "#e08763";
+          roundRectPath(ctx, -13, -5, 26, 6, 3); ctx.fill();
+          ctx.strokeStyle = "#4b994e"; ctx.lineWidth = 3.5;
+          ctx.beginPath(); ctx.moveTo(0, -5); ctx.quadraticCurveTo(2, -14, Math.sin(time * 2) * 1.5, -21); ctx.stroke();
+          ctx.save(); ctx.translate(Math.sin(time * 2) * 1.5, -21); ctx.rotate(sway);
+          ctx.fillStyle = "#ffcb38";
+          for (let i = 0; i < 10; i++) {
+            const a = (i / 10) * Math.PI * 2;
+            ctx.beginPath(); ctx.ellipse(Math.cos(a) * 9, Math.sin(a) * 9, 4.5, 2.8, a, 0, Math.PI * 2); ctx.fill();
+          }
+          ctx.fillStyle = "#6e421f"; ctx.beginPath(); ctx.arc(0, 0, 6.2, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = "#915d2f"; ctx.beginPath(); ctx.arc(-2, -2, 1.5, 0, Math.PI * 2); ctx.fill();
+          ctx.restore();
+          break;
+        }
+        case "wooden_sign": {
+          ctx.fillStyle = "#8a5a32"; roundRectPath(ctx, -3, -10, 6, 24, 2); ctx.fill();
+          ctx.fillStyle = "#d9a973"; strokeRoundRect(ctx, -19, -22, 38, 18, 5, "#784c26", 2.2);
+          ctx.fillStyle = "#6d4522"; ctx.beginPath(); ctx.moveTo(4, -17); ctx.lineTo(12, -13); ctx.lineTo(4, -9); ctx.closePath(); ctx.fill();
+          ctx.fillRect(-12, -15, 16, 4);
+          break;
+        }
+        case "mushroom_stool": {
+          ctx.fillStyle = "#f9edd7"; strokeRoundRect(ctx, -8, -4, 16, 17, 6, "#b59a74", 2);
+          ctx.fillStyle = "#df5953";
+          ctx.beginPath(); ctx.ellipse(0, -5, 18, 12, 0, Math.PI, Math.PI * 2);
+          ctx.ellipse(0, -5, 18, 5, 0, 0, Math.PI); ctx.fill();
+          ctx.fillStyle = "#fff8ee";
+          ctx.beginPath(); ctx.arc(-8, -9, 3.2, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(5, -11, 3.8, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(10, -5, 2.2, 0, Math.PI * 2); ctx.fill();
+          break;
+        }
+        case "wood_bench": {
+          ctx.fillStyle = "#6d4423";
+          ctx.fillRect(-17, 4, 4, 10); ctx.fillRect(13, 4, 4, 10);
+          ctx.fillRect(-17, -11, 4, 15); ctx.fillRect(13, -11, 4, 15);
+          ctx.fillStyle = "#cc945b"; strokeRoundRect(ctx, -22, -14, 44, 10, 3, "#6d4423", 2);
+          ctx.fillStyle = "#e0ab70"; strokeRoundRect(ctx, -23, -1, 46, 8, 3, "#6d4423", 2);
+          break;
+        }
+        case "balloon_bunch": {
+          const bColors = ["#ff7ea5", "#ffd34d", "#72cbf5"];
+          const offs = [[-9, -24], [8, -26], [0, -33]];
+          offs.forEach(([bx, by], i) => {
+            const floatY = Math.sin(time * 2.5 + i * 1.4) * 2.5;
+            ctx.strokeStyle = "#8c7258"; ctx.lineWidth = 1.6;
+            ctx.beginPath(); ctx.moveTo(0, 10); ctx.quadraticCurveTo(bx * 0.3, -4, bx, by + floatY + 7); ctx.stroke();
+            ctx.fillStyle = bColors[i];
+            ctx.beginPath(); ctx.ellipse(bx, by + floatY, 8.5, 10, 0, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = "rgba(255,255,255,0.45)";
+            ctx.beginPath(); ctx.ellipse(bx - 3, by + floatY - 3.5, 2.2, 3.8, -0.4, 0, Math.PI * 2); ctx.fill();
+          });
+          ctx.fillStyle = "#d9a973"; ctx.beginPath(); ctx.arc(0, 10, 3.5, 0, Math.PI * 2); ctx.fill();
+          break;
+        }
+        case "garden_lamp": {
+          ctx.fillStyle = "#4d5952";
+          ctx.fillRect(-3, -24, 6, 36);
+          roundRectPath(ctx, -9, 9, 18, 6, 3); ctx.fill();
+          const glow = 0.25 + 0.08 * Math.sin(time * 3);
+          ctx.fillStyle = `rgba(255, 224, 120, ${glow})`;
+          ctx.beginPath(); ctx.arc(0, -28, 16, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = "#ffe587"; strokeRoundRect(ctx, -8, -35, 16, 13, 5, "#3d4640", 2);
+          ctx.fillStyle = "#3d4640";
+          ctx.beginPath(); ctx.moveTo(-11, -35); ctx.lineTo(0, -42); ctx.lineTo(11, -35); ctx.closePath(); ctx.fill();
+          break;
+        }
+        case "picnic_mat": {
+          ctx.fillStyle = "#f28f8b";
+          roundRectPath(ctx, -23, -8, 46, 23, 5); ctx.fill();
+          ctx.fillStyle = "#fff5f0";
+          for (let r = 0; r < 3; r++) {
+            for (let c = 0; c < 5; c++) {
+              if ((r + c) % 2 === 0) ctx.fillRect(-20 + c * 8, -6 + r * 6.5, 7, 5.5);
+            }
+          }
+          ctx.fillStyle = "#c99558"; strokeRoundRect(ctx, -8, -9, 16, 11, 4, "#7c5024", 1.8);
+          ctx.strokeStyle = "#7c5024"; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.arc(0, -9, 5.5, Math.PI, 0); ctx.stroke();
+          ctx.fillStyle = "#ff5b76"; ctx.beginPath(); ctx.arc(12, 5, 4, 0, Math.PI * 2); ctx.fill();
+          break;
+        }
+        case "scarecrow": {
+          ctx.strokeStyle = "#7a512a"; ctx.lineWidth = 5;
+          ctx.beginPath(); ctx.moveTo(0, 12); ctx.lineTo(0, -14); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(-17, -6); ctx.lineTo(17, -6); ctx.stroke();
+          ctx.fillStyle = "#5ea3b5"; roundRectPath(ctx, -9, -10, 18, 16, 4); ctx.fill();
+          ctx.fillStyle = "#f5d7a3"; ctx.beginPath(); ctx.arc(0, -19, 9, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = "#3d2c1e";
+          ctx.beginPath(); ctx.arc(-3, -20, 1.4, 0, Math.PI * 2); ctx.arc(3, -20, 1.4, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = "#e6b84c";
+          ctx.beginPath(); ctx.ellipse(0, -25, 14, 4, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.moveTo(-7, -25); ctx.lineTo(-4, -36); ctx.lineTo(5, -35); ctx.lineTo(8, -25); ctx.closePath(); ctx.fill();
+          break;
+        }
+        case "sakura_tree": {
+          ctx.fillStyle = "#8a5a35";
+          roundRectPath(ctx, -5, -8, 10, 22, 4); ctx.fill();
+          ctx.save(); ctx.translate(0, -18); ctx.rotate(sway * 0.7);
+          ctx.fillStyle = "#f9b2c9";
+          ctx.beginPath(); ctx.arc(0, -4, 18, 0, Math.PI * 2);
+          ctx.arc(-13, 3, 12, 0, Math.PI * 2);
+          ctx.arc(13, 3, 12, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = "#ffd6e3";
+          ctx.beginPath(); ctx.arc(-6, -10, 8, 0, Math.PI * 2); ctx.arc(8, -7, 6, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = "#f27fa6";
+          ctx.beginPath(); ctx.arc(-10, 4, 2.5, 0, Math.PI * 2); ctx.arc(7, 2, 2.5, 0, Math.PI * 2); ctx.fill();
+          ctx.restore();
+          break;
+        }
+        case "duck_statue": {
+          ctx.fillStyle = "#76c8ea";
+          ctx.beginPath(); ctx.ellipse(0, 8, 21, 9, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = "#b8b0a0"; ctx.lineWidth = 3; ctx.stroke();
+          ctx.fillStyle = "#ffd94a";
+          ctx.beginPath(); ctx.ellipse(-1, 3, 11, 7.5, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(6, -6, 6.5, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = "#f28e2b";
+          ctx.beginPath(); ctx.moveTo(11, -7); ctx.lineTo(17, -5); ctx.lineTo(11, -3); ctx.closePath(); ctx.fill();
+          ctx.fillStyle = "#3d2c1e"; ctx.beginPath(); ctx.arc(8, -7.5, 1.3, 0, Math.PI * 2); ctx.fill();
+          break;
+        }
+        case "pinwheel": {
+          ctx.fillStyle = "#b08454"; ctx.fillRect(-2, -16, 4, 30);
+          ctx.save(); ctx.translate(0, -18); ctx.rotate(time * 2.4);
+          const pCols = ["#ff7ea5", "#ffd34d", "#72cbf5", "#7fd47d"];
+          for (let i = 0; i < 4; i++) {
+            ctx.rotate(Math.PI / 2);
+            ctx.fillStyle = pCols[i];
+            ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(13, -3); ctx.lineTo(8, -13); ctx.closePath(); ctx.fill();
+          }
+          ctx.fillStyle = "#fffaf0"; ctx.beginPath(); ctx.arc(0, 0, 3.2, 0, Math.PI * 2); ctx.fill();
+          ctx.restore();
+          break;
+        }
+        case "tea_table": {
+          ctx.fillStyle = "#b58453";
+          roundRectPath(ctx, -23, -1, 10, 12, 4); ctx.fill();
+          roundRectPath(ctx, 13, -1, 10, 12, 4); ctx.fill();
+          ctx.fillStyle = "#f8ead2"; ctx.strokeStyle = "#8a5a32"; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.ellipse(0, 1, 15, 9, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = "#e6858f"; ctx.beginPath(); ctx.arc(0, -5, 5, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = "#fffaf0";
+          ctx.beginPath(); ctx.arc(-7, 2, 2.5, 0, Math.PI * 2); ctx.arc(7, 2, 2.5, 0, Math.PI * 2); ctx.fill();
+          break;
+        }
+        case "wooden_swing": {
+          ctx.strokeStyle = "#80512a"; ctx.lineWidth = 4.5;
+          ctx.beginPath(); ctx.moveTo(-19, 13); ctx.lineTo(-15, -24); ctx.lineTo(15, -24); ctx.lineTo(19, 13); ctx.stroke();
+          ctx.strokeStyle = "#d9c2a3"; ctx.lineWidth = 1.8;
+          const sw = Math.sin(time * 2.1) * 2;
+          ctx.beginPath(); ctx.moveTo(-8, -24); ctx.lineTo(-8 + sw, 3); ctx.moveTo(8, -24); ctx.lineTo(8 + sw, 3); ctx.stroke();
+          ctx.fillStyle = "#d69a5c"; strokeRoundRect(ctx, -12 + sw, 2, 24, 6, 2, "#6e4420", 1.8);
+          ctx.fillStyle = "#5ea85b";
+          ctx.beginPath(); ctx.arc(-14, -22, 4.5, 0, Math.PI * 2); ctx.arc(14, -22, 4.5, 0, Math.PI * 2); ctx.fill();
+          break;
+        }
+        case "cat_bed": {
+          ctx.fillStyle = "#e9b0a1";
+          ctx.beginPath(); ctx.ellipse(0, 5, 19, 10, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = "#f9dfd6";
+          ctx.beginPath(); ctx.ellipse(0, 4, 14, 7, 0, 0, Math.PI * 2); ctx.fill();
+          // sleeping ginger cat
+          ctx.fillStyle = "#f29d4b";
+          ctx.beginPath(); ctx.ellipse(-1, 3, 10, 6.5, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(6, 0, 5.5, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.moveTo(3, -4); ctx.lineTo(4, -9); ctx.lineTo(7, -4); ctx.closePath(); ctx.fill();
+          ctx.beginPath(); ctx.moveTo(7, -4); ctx.lineTo(10, -9); ctx.lineTo(11, -3); ctx.closePath(); ctx.fill();
+          ctx.strokeStyle = "#5c3416"; ctx.lineWidth = 1.4;
+          ctx.beginPath(); ctx.moveTo(4, 1); ctx.lineTo(6, 1.5); ctx.moveTo(8, 1); ctx.lineTo(10, 1.5); ctx.stroke();
+          break;
+        }
+        case "cozy_tent": {
+          ctx.fillStyle = "#fff4de";
+          ctx.beginPath(); ctx.moveTo(0, -28); ctx.lineTo(22, 12); ctx.lineTo(-22, 12); ctx.closePath(); ctx.fill();
+          ctx.fillStyle = "#6bb5b2";
+          ctx.beginPath(); ctx.moveTo(0, -28); ctx.lineTo(-10, 12); ctx.lineTo(-22, 12); ctx.closePath(); ctx.fill();
+          ctx.beginPath(); ctx.moveTo(0, -28); ctx.lineTo(22, 12); ctx.lineTo(10, 12); ctx.closePath(); ctx.fill();
+          ctx.fillStyle = "#523a28";
+          ctx.beginPath(); ctx.moveTo(0, -5); ctx.lineTo(7, 12); ctx.lineTo(-7, 12); ctx.closePath(); ctx.fill();
+          ctx.fillStyle = "#f5b93b"; ctx.beginPath(); ctx.arc(0, -30, 3.2, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = "#6e4e2e"; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.moveTo(0, -28); ctx.lineTo(22, 12); ctx.lineTo(-22, 12); ctx.closePath(); ctx.stroke();
+          break;
+        }
+        case "stone_fountain": {
+          ctx.fillStyle = "#c9c4ba";
+          ctx.beginPath(); ctx.ellipse(0, 7, 23, 11, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = "#8a857b"; ctx.lineWidth = 2; ctx.stroke();
+          ctx.fillStyle = "#77cbee";
+          ctx.beginPath(); ctx.ellipse(0, 6, 18, 7.5, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = "#dcd7ce"; roundRectPath(ctx, -4, -14, 8, 20, 3); ctx.fill();
+          ctx.beginPath(); ctx.ellipse(0, -13, 11, 4.5, 0, 0, Math.PI * 2); ctx.fill();
+          // animated arcs of water
+          const wt = (time * 3) % 1;
+          ctx.strokeStyle = "#d9f6ff"; ctx.lineWidth = 2.2;
+          [-1, 1].forEach((dir) => {
+            ctx.beginPath();
+            ctx.moveTo(0, -15);
+            ctx.quadraticCurveTo(dir * 9, -25, dir * 13, 5);
+            ctx.stroke();
+          });
+          ctx.fillStyle = "#ffffff";
+          ctx.beginPath(); ctx.arc(-9, -15 + wt * 14, 2, 0, Math.PI * 2); ctx.arc(9, -15 + ((wt + 0.5) % 1) * 14, 2, 0, Math.PI * 2); ctx.fill();
+          break;
+        }
+        case "wishing_well": {
+          ctx.fillStyle = "#b9afa4"; strokeRoundRect(ctx, -15, -2, 30, 16, 5, "#6b635b", 2);
+          ctx.fillStyle = "#5ea9cf"; ctx.beginPath(); ctx.ellipse(0, 0, 11, 4, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = "#7a4e28";
+          ctx.fillRect(-14, -22, 4, 22); ctx.fillRect(10, -22, 4, 22);
+          ctx.fillStyle = "#6273be";
+          ctx.beginPath(); ctx.moveTo(-21, -20); ctx.lineTo(0, -34); ctx.lineTo(21, -20); ctx.closePath(); ctx.fill();
+          ctx.strokeStyle = "#35417a"; ctx.lineWidth = 2; ctx.stroke();
+          ctx.fillStyle = "#ffdf6b";
+          drawStarPath(ctx, 0, -26, 5, 6, 2.8); ctx.fill();
+          break;
+        }
+      }
+      ctx.restore();
+    }
+
+    function roundRectPath(ctx, x, y, w, h, r) {
+      const rr = Math.min(r, w / 2, h / 2);
+      ctx.beginPath();
+      ctx.moveTo(x + rr, y);
+      ctx.arcTo(x + w, y, x + w, y + h, rr);
+      ctx.arcTo(x + w, y + h, x, y + h, rr);
+      ctx.arcTo(x, y + h, x, y, rr);
+      ctx.arcTo(x, y, x + w, y, rr);
+      ctx.closePath();
+    }
+    function strokeRoundRect(ctx, x, y, w, h, r, stroke, lw = 2) {
+      roundRectPath(ctx, x, y, w, h, r);
+      ctx.fill();
+      ctx.strokeStyle = stroke;
+      ctx.lineWidth = lw;
+      ctx.stroke();
+    }
+    function drawStarPath(ctx, cx, cy, spikes, outerR, innerR) {
+      let rot = (Math.PI / 2) * 3;
+      const step = Math.PI / spikes;
+      ctx.beginPath();
+      ctx.moveTo(cx, cy - outerR);
+      for (let i = 0; i < spikes; i++) {
+        ctx.lineTo(cx + Math.cos(rot) * outerR, cy + Math.sin(rot) * outerR);
+        rot += step;
+        ctx.lineTo(cx + Math.cos(rot) * innerR, cy + Math.sin(rot) * innerR);
+        rot += step;
+      }
+      ctx.closePath();
+    }
+
+    function renderFurnitureDataURL(itemId, size = 84) {
+      const c = document.createElement("canvas");
+      c.width = size; c.height = size;
+      const ctx = c.getContext("2d");
+      drawFurnitureItem(ctx, itemId, size / 2, size * 0.62, size / 56, 0.3);
+      return c.toDataURL();
+    }
+
+    // =========================================================================
+    // 4. OVERWORLD ENGINE (STORYBOOK VILLAGE CANVAS)
+    // =========================================================================
+    const canvas = document.getElementById("parkCanvas");
+    const ctx = canvas.getContext("2d");
+
+    const view = { w: 1280, h: 800, scale: 1, ox: 0, oy: 0, dpr: 1 };
+
+    const player = {
+      x: 640, y: 585,
+      targetX: null, targetY: null,
+      pendingShopId: null,
+      vx: 0, vy: 0,
+      facing: 1, // 1 right, -1 left
+      walkPhase: 0,
+      movedOnce: false,
+      radius: 17,
+    };
+
+    const keys = {};
+    let decorMode = false;
+    let decorSelectedInvId = null; // item id from inventory dock to place
+    let decorSelectedPlacedUid = null; // placed item uid to move or store
+    let hoverCell = null;
+    let activeModal = null; // "grocery" | "bakery" | "optics" | "furniture" | "optometrist" | "pin" | null
+    let nearShopId = null;
+    let tapRing = null; // { x, y, life }
+    const sparkles = [];
+    const butterflies = [
+      { x: 520, y: 360, baseX: 520, baseY: 360, phase: 0.2, color: "#ffd966" },
+      { x: 760, y: 450, baseX: 760, baseY: 450, phase: 2.1, color: "#a6e1fa" },
+      { x: 640, y: 210, baseX: 640, baseY: 210, phase: 4.0, color: "#ffb7cc" },
+    ];
+    const clouds = [
+      { x: 120, y: 78, w: 140, spd: 8 },
+      { x: 660, y: 65, w: 170, spd: 6 },
+      { x: 1080, y: 88, w: 120, spd: 9.5 },
+    ];
+    const perimeterTrees = [
+      { x: 62, y: 120, c: "#58b062", f: "#e85d5d" },
+      { x: 60, y: 380, c: "#65bc6c", f: "#f4a243" },
+      { x: 62, y: 690, c: "#52a85b", f: "#e85d5d" },
+      { x: 1218, y: 122, c: "#62b969", f: "#f4a243" },
+      { x: 1220, y: 380, c: "#58b062", f: "#f995b4" },
+      { x: 460, y: 125, c: "#66bd6b", f: null },
+      { x: 820, y: 125, c: "#59b363", f: "#e85d5d" },
+      { x: 480, y: 745, c: "#5fb565", f: null },
+      { x: 810, y: 745, c: "#54ab5c", f: "#f4a243" },
+    ];
+    const meadowFlowers = (() => {
+      const arr = [];
+      const cols = ["#ffffff", "#ffe275", "#ffb6cc", "#a8dcff"];
+      for (let i = 0; i < 42; i++) {
+        const fx = 60 + ((i * 197) % 1160);
+        const fy = 120 + ((i * 131) % 620);
+        if (fx > GRID.x - 16 && fx < GRID.x + GRID.cols * GRID.cell + 16 && fy > GRID.y - 16 && fy < GRID.y + GRID.rows * GRID.cell + 16) continue;
+        arr.push({ x: fx, y: fy, c: cols[i % cols.length], s: 0.75 + (i % 3) * 0.2 });
+      }
+      return arr;
+    })();
+
+    function spawnSparkles(x, y, count = 8, color = "#ffe575") {
+      for (let i = 0; i < count; i++) {
+        const a = (i / count) * Math.PI * 2 + rand(-0.2, 0.2);
+        const spd = rand(40, 105);
+        sparkles.push({
+          x, y, vx: Math.cos(a) * spd, vy: Math.sin(a) * spd - 20,
+          life: 0.55 + rand(0, 0.25), maxLife: 0.75, r: rand(3, 6), color,
+        });
+      }
+    }
+
+    function resizeCanvas() {
+      view.dpr = Math.min(window.devicePixelRatio || 1, 2);
+      view.w = window.innerWidth;
+      view.h = window.innerHeight;
+      canvas.width = Math.round(view.w * view.dpr);
+      canvas.height = Math.round(view.h * view.dpr);
+      // Use contain scaling with seamless meadow bleed so nothing is ever clipped on iPad (4:3) or desktop
+      view.scale = Math.min(view.w / LOGICAL_W, view.h / LOGICAL_H);
+      view.ox = (view.w - LOGICAL_W * view.scale) / 2;
+      view.oy = (view.h - LOGICAL_H * view.scale) / 2;
+    }
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+
+    function clientToLogical(clientX, clientY) {
+      const rect = canvas.getBoundingClientRect();
+      return {
+        x: (clientX - rect.left - view.ox) / view.scale,
+        y: (clientY - rect.top - view.oy) / view.scale,
+      };
+    }
+
+    function logicalToClient(lx, ly) {
+      return {
+        x: view.ox + lx * view.scale,
+        y: view.oy + ly * view.scale,
+      };
+    }
+
+    function cellAtLogical(lx, ly) {
+      if (lx < GRID.x || ly < GRID.y) return null;
+      const col = Math.floor((lx - GRID.x) / GRID.cell);
+      const row = Math.floor((ly - GRID.y) / GRID.cell);
+      if (col < 0 || col >= GRID.cols || row < 0 || row >= GRID.rows) return null;
+      return { col, row };
+    }
+
+    function getPlacedAt(col, row) {
+      return state.placedItems.find((it) => it.col === col && it.row === row) || null;
+    }
+
+    function hitTestShop(lx, ly) {
+      for (const s of SHOPS) {
+        if (lx >= s.x - s.w / 2 - 14 && lx <= s.x + s.w / 2 + 14 && ly >= s.y - 95 && ly <= s.y + 92) {
+          return s;
+        }
+      }
+      return null;
+    }
+
+    function canStandAt(x, y) {
+      if (x < 48 || x > LOGICAL_W - 48 || y < 120 || y > LOGICAL_H - 42) return false;
+      for (const s of SHOPS) {
+        const c = s.collide;
+        if (x > c.x - player.radius && x < c.x + c.w + player.radius && y > c.y - player.radius && y < c.y + c.h + player.radius) {
+          return false;
+        }
+      }
+      // Pond ellipse check
+      const dx = (x - POND.cx) / (POND.rx + 12);
+      const dy = (y - POND.cy) / (POND.ry + 12);
+      if (dx * dx + dy * dy < 1) return false;
+      return true;
+    }
+
+    // Input handlers on park canvas
+    canvas.addEventListener("pointermove", (e) => {
+      if (!decorMode) return;
+      const p = clientToLogical(e.clientX, e.clientY);
+      hoverCell = cellAtLogical(p.x, p.y);
+    });
+
+    canvas.addEventListener("pointerdown", (e) => {
+      if (activeModal) return;
+      AudioFX.unlock();
+      const p = clientToLogical(e.clientX, e.clientY);
+
+      if (decorMode) {
+        handleDecorCanvasTap(p.x, p.y);
+        return;
+      }
+
+      const shop = hitTestShop(p.x, p.y);
+      if (shop) {
+        AudioFX.click();
+        player.targetX = shop.standX;
+        player.targetY = shop.standY;
+        player.pendingShopId = shop.id;
+        tapRing = { x: shop.standX, y: shop.standY, life: 0.6 };
+        markMovedOnce();
+        return;
+      }
+
+      const tx = clamp(p.x, 54, LOGICAL_W - 54);
+      const ty = clamp(p.y, 130, LOGICAL_H - 48);
+      player.targetX = tx;
+      player.targetY = ty;
+      player.pendingShopId = null;
+      tapRing = { x: tx, y: ty, life: 0.55 };
+      markMovedOnce();
+    });
+
+    function markMovedOnce() {
+      if (!player.movedOnce) {
+        player.movedOnce = true;
+        document.getElementById("helperPill").style.opacity = "0";
+      }
+    }
+
+    window.addEventListener("keydown", (e) => {
+      const tag = document.activeElement?.tagName;
+      const typing = tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT";
+      if (e.key === "Escape") {
+        if (activeModal && !typing) closeModal();
+        else if (decorMode) toggleDecorMode(false);
+        return;
+      }
+      if (typing || activeModal) return;
+      keys[e.key.toLowerCase()] = true;
+      if (["arrowup", "arrowdown", "arrowleft", "arrowright", " "].includes(e.key.toLowerCase())) {
+        e.preventDefault();
+      }
+      if ((e.key === " " || e.key === "Enter") && nearShopId && !decorMode) {
+        openShop(nearShopId);
+      }
+    });
+    window.addEventListener("keyup", (e) => {
+      keys[e.key.toLowerCase()] = false;
+    });
+
+    document.getElementById("doorPrompt").addEventListener("click", () => {
+      if (nearShopId && !decorMode && !activeModal) {
+        AudioFX.click();
+        openShop(nearShopId);
+      }
+    });
+
+    // Park Animation Loop
+    let lastTs = performance.now();
+    let elapsed = 0;
+
+    function updatePark(dt) {
+      elapsed += dt;
+      clouds.forEach((c) => {
+        c.x += c.spd * dt;
+        if (c.x - c.w > LOGICAL_W + 120) c.x = -c.w - 80;
+      });
+      butterflies.forEach((b) => {
+        b.x = b.baseX + Math.sin(elapsed * 0.9 + b.phase) * 58;
+        b.y = b.baseY + Math.cos(elapsed * 1.4 + b.phase) * 28;
+      });
+      if (tapRing) {
+        tapRing.life -= dt;
+        if (tapRing.life <= 0) tapRing = null;
+      }
+      for (let i = sparkles.length - 1; i >= 0; i--) {
+        const sp = sparkles[i];
+        sp.x += sp.vx * dt;
+        sp.y += sp.vy * dt;
+        sp.vy += 120 * dt;
+        sp.life -= dt;
+        if (sp.life <= 0) sparkles.splice(i, 1);
+      }
+
+      if (activeModal || decorMode) {
+        document.getElementById("doorPrompt").classList.add("hidden");
+        return;
+      }
+
+      // Keyboard movement
+      let kx = 0, ky = 0;
+      if (keys["arrowleft"] || keys["a"]) kx -= 1;
+      if (keys["arrowright"] || keys["d"]) kx += 1;
+      if (keys["arrowup"] || keys["w"]) ky -= 1;
+      if (keys["arrowdown"] || keys["s"]) ky += 1;
+
+      const speed = 250;
+      let moving = false;
+
+      if (kx !== 0 || ky !== 0) {
+        markMovedOnce();
+        player.targetX = null;
+        player.targetY = null;
+        player.pendingShopId = null;
+        const len = Math.hypot(kx, ky);
+        const dx = (kx / len) * speed * dt;
+        const dy = (ky / len) * speed * dt;
+        if (canStandAt(player.x + dx, player.y)) player.x += dx;
+        if (canStandAt(player.x, player.y + dy)) player.y += dy;
+        if (Math.abs(kx) > 0.1) player.facing = kx > 0 ? 1 : -1;
+        moving = true;
+      } else if (player.targetX !== null && player.targetY !== null) {
+        const ddx = player.targetX - player.x;
+        const ddy = player.targetY - player.y;
+        const dist = Math.hypot(ddx, ddy);
+        if (dist < 10) {
+          player.targetX = null;
+          player.targetY = null;
+          if (player.pendingShopId) {
+            const sid = player.pendingShopId;
+            player.pendingShopId = null;
+            openShop(sid);
+          }
+        } else {
+          const step = Math.min(speed * dt, dist);
+          const mx = (ddx / dist) * step;
+          const my = (ddy / dist) * step;
+          const prevX = player.x, prevY = player.y;
+          if (canStandAt(player.x + mx, player.y)) player.x += mx;
+          if (canStandAt(player.x, player.y + my)) player.y += my;
+          if (Math.abs(ddx) > 3) player.facing = ddx > 0 ? 1 : -1;
+          moving = true;
+          // Avoid infinite push against building wall
+          if (Math.hypot(player.x - prevX, player.y - prevY) < 0.35) {
+            if (player.pendingShopId) {
+              const sid = player.pendingShopId;
+              player.pendingShopId = null;
+              player.targetX = null; player.targetY = null;
+              openShop(sid);
+            } else {
+              player.targetX = null; player.targetY = null;
+            }
+          }
+        }
+      }
+
+      if (moving) player.walkPhase += dt * 11;
+      else player.walkPhase = Math.sin(elapsed * 2) * 0.1;
+
+      // Check proximity to shop doorway
+      let nearest = null;
+      let minD = 72;
+      for (const s of SHOPS) {
+        const d = Math.hypot(player.x - s.standX, player.y - s.standY);
+        if (d < minD) { minD = d; nearest = s; }
+      }
+      nearShopId = nearest ? nearest.id : null;
+      const promptEl = document.getElementById("doorPrompt");
+      if (nearest) {
+        const pt = logicalToClient(nearest.doorX, nearest.doorY - 22);
+        promptEl.style.left = pt.x + "px";
+        promptEl.style.top = pt.y + "px";
+        document.getElementById("doorPromptName").textContent = nearest.name;
+        promptEl.classList.remove("hidden");
+      } else {
+        promptEl.classList.add("hidden");
+      }
+    }
+
+    function drawPark() {
+      ctx.save();
+      ctx.setTransform(view.dpr, 0, 0, view.dpr, 0, 0);
+
+      // Seamless outer meadow bleed
+      const bgGrad = ctx.createLinearGradient(0, 0, 0, view.h);
+      bgGrad.addColorStop(0, "#a8df81");
+      bgGrad.addColorStop(0.5, "#91cf70");
+      bgGrad.addColorStop(1, "#7cc05d");
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, view.w, view.h);
+
+      // Enter logical 1280x800 village space
+      ctx.translate(view.ox, view.oy);
+      ctx.scale(view.scale, view.scale);
+
+      // Soft sunlit central radial meadow highlight
+      const meadowGlow = ctx.createRadialGradient(640, 420, 60, 640, 420, 580);
+      meadowGlow.addColorStop(0, "rgba(255, 250, 198, 0.34)");
+      meadowGlow.addColorStop(1, "rgba(130, 195, 92, 0)");
+      ctx.fillStyle = meadowGlow;
+      ctx.fillRect(-100, -100, LOGICAL_W + 200, LOGICAL_H + 200);
+
+      // Subtle grass tufts pattern
+      ctx.strokeStyle = "rgba(76, 138, 56, 0.28)";
+      ctx.lineWidth = 2.2;
+      ctx.lineCap = "round";
+      for (let i = 0; i < 48; i++) {
+        const gx = 35 + ((i * 233) % 1210);
+        const gy = 110 + ((i * 157) % 655);
+        ctx.beginPath();
+        ctx.moveTo(gx, gy); ctx.lineTo(gx - 4, gy - 7);
+        ctx.moveTo(gx, gy); ctx.lineTo(gx + 3, gy - 8);
+        ctx.stroke();
+      }
+
+      // Soft sky strip & drifting clouds at very top horizon
+      ctx.fillStyle = "rgba(155, 222, 248, 0.26)";
+      ctx.fillRect(-400, -200, LOGICAL_W + 800, 295);
+      clouds.forEach((c) => {
+        ctx.fillStyle = "rgba(255, 255, 255, 0.55)";
+        ctx.beginPath();
+        ctx.ellipse(c.x, c.y, c.w * 0.45, 20, 0, 0, Math.PI * 2);
+        ctx.ellipse(c.x - c.w * 0.22, c.y + 4, c.w * 0.28, 15, 0, 0, Math.PI * 2);
+        ctx.ellipse(c.x + c.w * 0.22, c.y + 3, c.w * 0.25, 16, 0, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      // Cobblestone curved village paths
+      drawVillagePaths();
+
+      // Central garden lawn border
+      ctx.fillStyle = "rgba(116, 186, 84, 0.5)";
+      roundRectPath(ctx, GRID.x - 10, GRID.y - 10, GRID.cols * GRID.cell + 20, GRID.rows * GRID.cell + 20, 24);
+      ctx.fill();
+      ctx.strokeStyle = "rgba(232, 212, 168, 0.7)";
+      ctx.lineWidth = 4;
+      ctx.setLineDash([12, 10]);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Tiny meadow daisies & clovers
+      meadowFlowers.forEach((f) => {
+        ctx.save();
+        ctx.translate(f.x, f.y);
+        ctx.scale(f.s, f.s);
+        ctx.fillStyle = f.c;
+        for (let k = 0; k < 5; k++) {
+          const a = (k / 5) * Math.PI * 2;
+          ctx.beginPath(); ctx.arc(Math.cos(a) * 3.8, Math.sin(a) * 3.8, 2.5, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.fillStyle = "#f5c43b"; ctx.beginPath(); ctx.arc(0, 0, 2.2, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+      });
+
+      // Wooden village fences along top edge
+      drawFenceRow(340, 128, 5, 22);
+      drawFenceRow(690, 128, 5, 22);
+
+      // Animated Sparkling Pond & Wooden Footbridge (lower-right edge)
+      drawPondAndBridge();
+
+      // Decoration grid overlay when active
+      if (decorMode) drawDecorGridOverlay();
+
+      // Tap destination ring
+      if (tapRing) {
+        const t = 1 - tapRing.life / 0.6;
+        ctx.save();
+        ctx.strokeStyle = `rgba(255, 250, 210, ${1 - t})`;
+        ctx.lineWidth = 3.5;
+        ctx.beginPath();
+        ctx.ellipse(tapRing.x, tapRing.y, 12 + t * 26, 6 + t * 13, 0, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // Depth-sorted renderables (buildings, trees, furniture, player)
+      const renderables = [];
+      SHOPS.forEach((s) => renderables.push({ sortY: s.y + 82, draw: () => drawBuilding(s) }));
+      perimeterTrees.forEach((tr) => renderables.push({ sortY: tr.y + 18, draw: () => drawTree(tr) }));
+      state.placedItems.forEach((it) => {
+        const cx = GRID.x + (it.col + 0.5) * GRID.cell;
+        const cy = GRID.y + (it.row + 0.55) * GRID.cell;
+        renderables.push({
+          sortY: cy + 8,
+          draw: () => {
+            if (decorMode && decorSelectedPlacedUid === it.uid) {
+              ctx.save();
+              ctx.strokeStyle = "#f5b93b";
+              ctx.lineWidth = 3.5;
+              ctx.fillStyle = "rgba(255, 232, 130, 0.35)";
+              roundRectPath(ctx, GRID.x + it.col * GRID.cell + 2, GRID.y + it.row * GRID.cell + 2, GRID.cell - 4, GRID.cell - 4, 12);
+              ctx.fill(); ctx.stroke();
+              ctx.restore();
+            }
+            drawFurnitureItem(ctx, it.itemId, cx, cy, 1.02, elapsed);
+          },
+        });
+      });
+      renderables.push({ sortY: player.y + 10, draw: () => drawPlayer(player.x, player.y) });
+
+      renderables.sort((a, b) => a.sortY - b.sortY);
+      renderables.forEach((r) => r.draw());
+
+      // Hover ghost preview in decoration mode
+      if (decorMode && decorSelectedInvId && hoverCell && !getPlacedAt(hoverCell.col, hoverCell.row)) {
+        ctx.save();
+        ctx.globalAlpha = 0.65;
+        drawFurnitureItem(
+          ctx, decorSelectedInvId,
+          GRID.x + (hoverCell.col + 0.5) * GRID.cell,
+          GRID.y + (hoverCell.row + 0.55) * GRID.cell,
+          1.02, elapsed
+        );
+        ctx.restore();
+      }
+
+      // Fluttering butterflies
+      butterflies.forEach((b) => {
+        const wing = Math.abs(Math.sin(elapsed * 10 + b.phase));
+        ctx.save();
+        ctx.translate(b.x, b.y);
+        ctx.fillStyle = b.color;
+        ctx.beginPath(); ctx.ellipse(-4 * wing, 0, 5 * wing + 1, 3.6, -0.4, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.ellipse(4 * wing, 0, 5 * wing + 1, 3.6, 0.4, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+      });
+
+      // Sparkle particles
+      sparkles.forEach((sp) => {
+        const a = clamp(sp.life / sp.maxLife, 0, 1);
+        ctx.save();
+        ctx.globalAlpha = a;
+        ctx.fillStyle = sp.color;
+        drawStarPath(ctx, sp.x, sp.y, 4, sp.r, sp.r * 0.42);
+        ctx.fill();
+        ctx.restore();
+      });
+
+      ctx.restore();
+    }
+
+    function drawVillagePaths() {
+      ctx.save();
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      const drawPathStroke = (color, width) => {
+        ctx.strokeStyle = color;
+        ctx.lineWidth = width;
+        ctx.beginPath();
+        // Top shop cross path
+        ctx.moveTo(210, 345); ctx.quadraticCurveTo(320, 345, 345, 300);
+        ctx.lineTo(345, 240); ctx.lineTo(935, 240);
+        ctx.lineTo(935, 300); ctx.quadraticCurveTo(960, 345, 1070, 345);
+        // Bottom cross plaza
+        ctx.moveTo(210, 675); ctx.quadraticCurveTo(335, 675, 355, 595);
+        ctx.lineTo(925, 595); ctx.quadraticCurveTo(945, 645, 1045, 645);
+        // Side connectors
+        ctx.moveTo(345, 240); ctx.lineTo(345, 595);
+        ctx.moveTo(935, 240); ctx.lineTo(935, 595);
+        // Spur to pond bridge
+        ctx.moveTo(1045, 645); ctx.lineTo(1118, 668);
+        ctx.stroke();
+      };
+      drawPathStroke("rgba(186, 154, 108, 0.55)", 54);
+      drawPathStroke("#f2e2c2", 44);
+      // Warm central cobblestone plaza medallion below lawn
+      ctx.fillStyle = "#efe0bf";
+      ctx.beginPath(); ctx.ellipse(640, 595, 110, 36, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = "#d9c298"; ctx.lineWidth = 3; ctx.stroke();
+      // Decorative stepping stones along center path
+      ctx.fillStyle = "#e3ceaa";
+      [[420, 240], [530, 240], [640, 240], [750, 240], [860, 240],
+       [420, 595], [520, 595], [760, 595], [860, 595],
+       [345, 360], [345, 470], [935, 360], [935, 470]].forEach(([sx, sy]) => {
+        ctx.beginPath(); ctx.ellipse(sx, sy, 18, 10, 0.15, 0, Math.PI * 2); ctx.fill();
+      });
+      ctx.restore();
+    }
+
+    function drawFenceRow(x, y, count, gap) {
+      ctx.save();
+      ctx.fillStyle = "#c99761"; ctx.strokeStyle = "#7c512a"; ctx.lineWidth = 2;
+      roundRectPath(ctx, x, y + 6, (count - 1) * gap + 12, 6, 3); ctx.fill(); ctx.stroke();
+      roundRectPath(ctx, x, y + 18, (count - 1) * gap + 12, 6, 3); ctx.fill(); ctx.stroke();
+      for (let i = 0; i < count; i++) {
+        ctx.fillStyle = "#dfb27f";
+        roundRectPath(ctx, x + i * gap, y, 11, 30, 4); ctx.fill(); ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    function drawPondAndBridge() {
+      ctx.save();
+      // Pond rim
+      ctx.fillStyle = "#d8caa8";
+      ctx.beginPath(); ctx.ellipse(POND.cx, POND.cy, POND.rx + 8, POND.ry + 8, -0.1, 0, Math.PI * 2); ctx.fill();
+      // Water
+      const wGrad = ctx.createRadialGradient(POND.cx - 20, POND.cy - 18, 10, POND.cx, POND.cy, POND.rx);
+      wGrad.addColorStop(0, "#9ae2f7");
+      wGrad.addColorStop(1, "#55b5dd");
+      ctx.fillStyle = wGrad;
+      ctx.beginPath(); ctx.ellipse(POND.cx, POND.cy, POND.rx, POND.ry, -0.1, 0, Math.PI * 2); ctx.fill();
+      // Shimmer ripples
+      ctx.strokeStyle = "rgba(255,255,255,0.55)"; ctx.lineWidth = 2.5;
+      const rOff = Math.sin(elapsed * 2.2) * 4;
+      ctx.beginPath(); ctx.moveTo(POND.cx - 28 + rOff, POND.cy - 12); ctx.lineTo(POND.cx - 2 + rOff, POND.cy - 12); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(POND.cx + 10 - rOff, POND.cy + 16); ctx.lineTo(POND.cx + 38 - rOff, POND.cy + 16); ctx.stroke();
+      // Lily pads
+      [[POND.cx + 28, POND.cy - 18, 13], [POND.cx - 32, POND.cy + 18, 10]].forEach(([lx, ly, lr], idx) => {
+        ctx.fillStyle = "#62b565";
+        ctx.beginPath(); ctx.arc(lx, ly, lr, 0.3, Math.PI * 2 - 0.3); ctx.lineTo(lx, ly); ctx.closePath(); ctx.fill();
+        if (idx === 0) {
+          ctx.fillStyle = "#ffb8d1"; ctx.beginPath(); ctx.arc(lx, ly - 2, 5, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = "#ffe26a"; ctx.beginPath(); ctx.arc(lx, ly - 2, 2.2, 0, Math.PI * 2); ctx.fill();
+        }
+      });
+      // Cute arched wooden footbridge over upper-left rim
+      ctx.save();
+      ctx.translate(POND.cx - 64, POND.cy - 34);
+      ctx.rotate(0.45);
+      ctx.fillStyle = "#c98f55"; strokeRoundRect(ctx, -26, -16, 52, 32, 6, "#6e4420", 2.2);
+      ctx.strokeStyle = "#8a5a30"; ctx.lineWidth = 2;
+      for (let bx = -18; bx <= 18; bx += 9) {
+        ctx.beginPath(); ctx.moveTo(bx, -16); ctx.lineTo(bx, 16); ctx.stroke();
+      }
+      ctx.fillStyle = "#8f5f34";
+      roundRectPath(ctx, -28, -20, 56, 6, 3); ctx.fill();
+      roundRectPath(ctx, -28, 14, 56, 6, 3); ctx.fill();
+      ctx.restore();
+      ctx.restore();
+    }
+
+    function drawDecorGridOverlay() {
+      ctx.save();
+      for (let r = 0; r < GRID.rows; r++) {
+        for (let c = 0; c < GRID.cols; c++) {
+          const x = GRID.x + c * GRID.cell;
+          const y = GRID.y + r * GRID.cell;
+          const occupied = !!getPlacedAt(c, r);
+          const isHover = hoverCell && hoverCell.col === c && hoverCell.row === r;
+          ctx.fillStyle = isHover
+            ? (occupied ? "rgba(255, 224, 120, 0.52)" : "rgba(130, 232, 134, 0.58)")
+            : (occupied ? "rgba(255, 240, 190, 0.2)" : "rgba(232, 255, 224, 0.34)");
+          ctx.strokeStyle = isHover ? "#2f7834" : "rgba(56, 124, 62, 0.42)";
+          ctx.lineWidth = isHover ? 2.8 : 1.5;
+          roundRectPath(ctx, x + 2, y + 2, GRID.cell - 4, GRID.cell - 4, 10);
+          ctx.fill(); ctx.stroke();
+        }
+      }
+      ctx.restore();
+    }
+
+    function drawTree(tr) {
+      ctx.save();
+      ctx.translate(tr.x, tr.y);
+      ctx.fillStyle = "rgba(48, 42, 20, 0.18)";
+      ctx.beginPath(); ctx.ellipse(0, 18, 28, 10, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#8d5b34";
+      strokeRoundRect(ctx, -10, -10, 20, 30, 7, "#5e391e", 2.2);
+      const sway = Math.sin(elapsed * 1.6 + tr.x * 0.03) * 2.2;
+      ctx.fillStyle = tr.c;
+      ctx.beginPath();
+      ctx.arc(sway, -32, 32, 0, Math.PI * 2);
+      ctx.arc(-22 + sway * 0.6, -18, 22, 0, Math.PI * 2);
+      ctx.arc(22 + sway * 0.6, -18, 22, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = "rgba(38, 94, 42, 0.35)"; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.arc(sway, -32, 32, Math.PI * 0.9, Math.PI * 2.1); ctx.stroke();
+      ctx.fillStyle = "rgba(182, 240, 152, 0.45)";
+      ctx.beginPath(); ctx.arc(-9 + sway, -42, 11, 0, Math.PI * 2); ctx.fill();
+      if (tr.f) {
+        ctx.fillStyle = tr.f;
+        [[-14, -22], [8, -36], [15, -18]].forEach(([fx, fy]) => {
+          ctx.beginPath(); ctx.arc(fx + sway * 0.8, fy, 5.5, 0, Math.PI * 2); ctx.fill();
+        });
+      }
+      ctx.restore();
+    }
+
+    function drawBuilding(s) {
+      ctx.save();
+      ctx.translate(s.x, s.y);
+
+      // Soft ground shadow
+      ctx.fillStyle = "rgba(50, 38, 18, 0.22)";
+      ctx.beginPath(); ctx.ellipse(0, 74, 102, 22, 0, 0, Math.PI * 2); ctx.fill();
+
+      // Welcome mat
+      ctx.fillStyle = s.roofLight; strokeRoundRect(ctx, -28, 72, 56, 18, 7, s.roofDark, 2);
+
+      // Chimney (with smoke puffs for bakery)
+      if (s.id === "bakery") {
+        ctx.fillStyle = "#c97458"; strokeRoundRect(ctx, 42, -98, 24, 38, 4, "#7a3b27", 2.2);
+        for (let i = 0; i < 3; i++) {
+          const t = (elapsed * 0.55 + i * 0.33) % 1;
+          ctx.fillStyle = `rgba(255, 250, 240, ${(1 - t) * 0.72})`;
+          ctx.beginPath(); ctx.arc(54 + Math.sin(t * 4 + i) * 7, -104 - t * 34, 7 + t * 10, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+
+      // Main walls
+      ctx.fillStyle = s.wall;
+      strokeRoundRect(ctx, -s.w / 2, -24, s.w, 96, 14, "#6e4e2e", 3);
+
+      // Side windows
+      [-54, 54].forEach((wx) => {
+        ctx.fillStyle = "#fff4bd";
+        strokeRoundRect(ctx, wx - 16, 12, 32, 30, 8, "#7c5531", 2.5);
+        ctx.strokeStyle = "#9c7046"; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(wx, 12); ctx.lineTo(wx, 42); ctx.moveTo(wx - 16, 27); ctx.lineTo(wx + 16, 27); ctx.stroke();
+      });
+
+      // Door
+      ctx.fillStyle = "#9b693c";
+      strokeRoundRect(ctx, -23, 18, 46, 54, 18, "#5d3b1d", 2.8);
+      ctx.fillStyle = nearShopId === s.id ? "#ffe680" : "#f2c152";
+      ctx.beginPath(); ctx.arc(12, 46, 4.5, 0, Math.PI * 2); ctx.fill();
+
+      // Striped awning
+      const stripes = 6;
+      const awW = (s.w + 12) / stripes;
+      for (let i = 0; i < stripes; i++) {
+        const ax = -s.w / 2 - 6 + i * awW;
+        ctx.fillStyle = i % 2 === 0 ? s.awningA : s.awningB;
+        ctx.beginPath();
+        ctx.moveTo(ax, -16); ctx.lineTo(ax + awW, -16); ctx.lineTo(ax + awW, 3);
+        ctx.arc(ax + awW / 2, 3, awW / 2, 0, Math.PI);
+        ctx.closePath(); ctx.fill();
+        ctx.strokeStyle = "rgba(80,50,25,0.35)"; ctx.lineWidth = 1.6; ctx.stroke();
+      }
+
+      // Rounded storybook roof
+      ctx.fillStyle = s.roofMain;
+      ctx.beginPath();
+      ctx.moveTo(-s.w / 2 - 18, -14);
+      ctx.quadraticCurveTo(-s.w / 2 - 6, -78, -32, -84);
+      ctx.lineTo(32, -84);
+      ctx.quadraticCurveTo(s.w / 2 + 6, -78, s.w / 2 + 18, -14);
+      ctx.closePath();
+      ctx.fill();
+      ctx.strokeStyle = s.roofDark; ctx.lineWidth = 3.5; ctx.stroke();
+
+      // Roof shingle highlight
+      ctx.fillStyle = s.roofLight;
+      ctx.beginPath();
+      ctx.ellipse(0, -64, 52, 11, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Star decoration on Optics roof
+      if (s.id === "optics") {
+        ctx.fillStyle = "#ffe275";
+        drawStarPath(ctx, -45, -52, 5, 10, 4.5); ctx.fill();
+        drawStarPath(ctx, 48, -46, 5, 8, 3.6); ctx.fill();
+      }
+
+      // Wooden Name Plaque with Icon (high-contrast legible Traditional Chinese)
+      ctx.fillStyle = s.signBg;
+      strokeRoundRect(ctx, -78, -50, 156, 32, 16, "#3a2513", 2.5);
+      ctx.fillStyle = "#fffaf0";
+      ctx.font = 'bold 16px "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif';
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(`${s.icon} ${s.name}`, 0, -33.5);
+
+      // Subtle glow highlight when hovered/near
+      if (nearShopId === s.id) {
+        ctx.strokeStyle = "rgba(255, 224, 110, 0.9)";
+        ctx.lineWidth = 3.5;
+        roundRectPath(ctx, -26, 70, 52, 22, 9);
+        ctx.stroke();
+      }
+
+      ctx.restore();
+    }
+
+    function drawPlayer(x, y) {
+      const bob = Math.abs(Math.sin(player.walkPhase)) * 5;
+      const swing = Math.sin(player.walkPhase) * 6;
+      ctx.save();
+      ctx.translate(x, y);
+
+      // Contact shadow
+      ctx.fillStyle = "rgba(45, 35, 18, 0.24)";
+      ctx.beginPath(); ctx.ellipse(0, 10, 18, 7.5, 0, 0, Math.PI * 2); ctx.fill();
+
+      ctx.translate(0, -bob);
+      // Shoes
+      ctx.fillStyle = "#6e4420";
+      ctx.beginPath(); ctx.ellipse(-6 + swing * 0.4, 7, 6, 4.2, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(6 - swing * 0.4, 7, 6, 4.2, 0, 0, Math.PI * 2); ctx.fill();
+
+      // Dress / Overall shirt
+      ctx.fillStyle = "#5db8d9";
+      ctx.beginPath(); ctx.moveTo(-13, -10); ctx.lineTo(13, -10); ctx.lineTo(16, 6); ctx.lineTo(-16, 6); ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = "#316e87"; ctx.lineWidth = 2.2; ctx.stroke();
+      // Little yellow crossbody bag
+      ctx.fillStyle = "#f5c442";
+      ctx.beginPath(); ctx.arc(player.facing * 8, 0, 4.8, 0, Math.PI * 2); ctx.fill();
+
+      // Hands
+      ctx.fillStyle = "#ffdfc2";
+      ctx.beginPath(); ctx.arc(-14, -1 - swing * 0.3, 4.2, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(14, -1 + swing * 0.3, 4.2, 0, Math.PI * 2); ctx.fill();
+
+      // Head
+      ctx.fillStyle = "#ffe5cc";
+      ctx.beginPath(); ctx.arc(0, -24, 17, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = "#7a5232"; ctx.lineWidth = 2.2; ctx.stroke();
+
+      // Bear-ear sunhat
+      ctx.fillStyle = "#f5cf73";
+      ctx.beginPath(); ctx.arc(-12, -37, 6.2, 0, Math.PI * 2); ctx.arc(12, -37, 6.2, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = "#966b1c"; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(-12, -37, 6.2, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath(); ctx.arc(12, -37, 6.2, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath(); ctx.arc(0, -28, 17, Math.PI, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = "#e07a5f"; roundRectPath(ctx, -17, -30, 34, 5, 2.5); ctx.fill();
+
+      // Cute eyes & blush
+      const ex = player.facing * 2;
+      ctx.fillStyle = "#3d2c1e";
+      ctx.beginPath(); ctx.arc(-6 + ex, -21, 2.4, 0, Math.PI * 2); ctx.arc(6 + ex, -21, 2.4, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "rgba(255, 138, 154, 0.55)";
+      ctx.beginPath(); ctx.ellipse(-10 + ex, -17.5, 3.6, 2.2, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(10 + ex, -17.5, 3.6, 2.2, 0, 0, Math.PI * 2); ctx.fill();
+      // Smile
+      ctx.strokeStyle = "#6e4420"; ctx.lineWidth = 1.8;
+      ctx.beginPath(); ctx.arc(ex, -18, 3.2, 0.2, Math.PI - 0.2); ctx.stroke();
+
+      ctx.restore();
+    }
+
+    function gameLoop(ts) {
+      const dt = Math.min((ts - lastTs) / 1000, 0.05);
+      lastTs = ts;
+      updatePark(dt);
+      drawPark();
+      requestAnimationFrame(gameLoop);
+    }
+    requestAnimationFrame(gameLoop);
+
+    // =========================================================================
+    // 5. HUD & DECORATION MODE
+    // =========================================================================
+    function updateHUD() {
+      document.getElementById("hudChildName").textContent = state.profile.childName || "小晴";
+      document.getElementById("hudCoins").textContent = state.profile.coins;
+      const todayCount = state.records.filter((r) => sameDay(r.timestamp, Date.now())).length;
+      document.getElementById("hudTodayCount").textContent = todayCount;
+      document.getElementById("muteIcon").textContent = state.muted ? "🔇" : "🔊";
+    }
+    updateHUD();
+
+    document.getElementById("btnMute").addEventListener("click", () => {
+      state.muted = !state.muted;
+      saveState();
+      if (!state.muted) AudioFX.click();
+    });
+
+    document.getElementById("btnDecorToggle").addEventListener("click", () => {
+      if (activeModal) return;
+      AudioFX.click();
+      toggleDecorMode(!decorMode);
+    });
+    document.getElementById("btnDecorDone").addEventListener("click", () => {
+      AudioFX.click();
+      toggleDecorMode(false);
+    });
+    document.getElementById("btnDecorStoreSelected").addEventListener("click", () => {
+      if (!decorSelectedPlacedUid) return;
+      const idx = state.placedItems.findIndex((it) => it.uid === decorSelectedPlacedUid);
+      if (idx >= 0) {
+        const it = state.placedItems[idx];
+        state.placedItems.splice(idx, 1);
+        state.inventory[it.itemId] = (state.inventory[it.itemId] || 0) + 1;
+        decorSelectedPlacedUid = null;
+        AudioFX.click();
+        saveState();
+        renderDecorDock();
+        showToast("已收回背包！", "🎒");
+      }
+    });
+
+    function toggleDecorMode(on) {
+      decorMode = on;
+      decorSelectedInvId = null;
+      decorSelectedPlacedUid = null;
+      hoverCell = null;
+      document.getElementById("decorDock").classList.toggle("hidden", !on);
+      document.getElementById("decorToggleLabel").textContent = on ? "退出佈置" : "佈置莊園";
+      document.getElementById("btnDecorToggle").classList.toggle("vp-btn-active", on);
+      document.getElementById("helperPill").classList.toggle("hidden", on);
+      if (on) {
+        // Pre-select first owned inventory item
+        const first = Object.entries(state.inventory).find(([, n]) => n > 0);
+        if (first) decorSelectedInvId = first[0];
+        renderDecorDock();
+      }
+    }
+
+    function handleDecorCanvasTap(lx, ly) {
+      const cell = cellAtLogical(lx, ly);
+      if (!cell) {
+        decorSelectedPlacedUid = null;
+        renderDecorDock();
+        return;
+      }
+      const existing = getPlacedAt(cell.col, cell.row);
+      // Moving a selected placed item to an empty cell
+      if (decorSelectedPlacedUid && !existing) {
+        const it = state.placedItems.find((x) => x.uid === decorSelectedPlacedUid);
+        if (it) {
+          it.col = cell.col;
+          it.row = cell.row;
+          spawnSparkles(GRID.x + (cell.col + 0.5) * GRID.cell, GRID.y + (cell.row + 0.5) * GRID.cell, 8);
+          AudioFX.place();
+          decorSelectedPlacedUid = null;
+          saveState();
+          renderDecorDock();
+        }
+        return;
+      }
+      // Selecting an existing placed item
+      if (existing) {
+        decorSelectedPlacedUid = decorSelectedPlacedUid === existing.uid ? null : existing.uid;
+        decorSelectedInvId = null;
+        AudioFX.click();
+        renderDecorDock();
+        return;
+      }
+      // Placing a selected inventory item
+      if (decorSelectedInvId && (state.inventory[decorSelectedInvId] || 0) > 0) {
+        state.inventory[decorSelectedInvId] -= 1;
+        state.placedItems.push({
+          uid: "p_" + Date.now() + "_" + Math.floor(Math.random() * 9999),
+          itemId: decorSelectedInvId,
+          col: cell.col,
+          row: cell.row,
+        });
+        spawnSparkles(GRID.x + (cell.col + 0.5) * GRID.cell, GRID.y + (cell.row + 0.5) * GRID.cell, 12);
+        AudioFX.place();
+        if (state.inventory[decorSelectedInvId] <= 0) {
+          const next = Object.entries(state.inventory).find(([, n]) => n > 0);
+          decorSelectedInvId = next ? next[0] : null;
+        }
+        saveState();
+        renderDecorDock();
+      } else {
+        showToast("先在下方選一件傢俬喔！", "🪑");
+      }
+    }
+
+    function renderDecorDock() {
+      const strip = document.getElementById("decorInventoryStrip");
+      const status = document.getElementById("decorStatusText");
+      const storeBtn = document.getElementById("btnDecorStoreSelected");
+
+      if (decorSelectedPlacedUid) {
+        const it = state.placedItems.find((x) => x.uid === decorSelectedPlacedUid);
+        const f = it ? FURNITURE_MAP[it.itemId] : null;
+        status.textContent = f ? `已選取「${f.name}」：點空地移動，或按「收回背包」` : "";
+        storeBtn.classList.remove("hidden");
+      } else {
+        storeBtn.classList.add("hidden");
+        status.textContent = decorSelectedInvId
+          ? `已選取「${FURNITURE_MAP[decorSelectedInvId].name}」，請點選草地上的綠色格子擺放！`
+          : "點選已擺放的傢俬可移動或收回，或去橡木傢俬店選購新品！";
+      }
+
+      const owned = FURNITURE.filter((f) => (state.inventory[f.id] || 0) > 0);
+      if (owned.length === 0) {
+        strip.innerHTML = `<div class="w-full flex items-center justify-center gap-3 py-3 text-sm font-bold text-[#6e5540]">
+          <span>背包目前沒有待擺放的傢俬喔！</span>
+          <button id="btnGoFurnitureShop" class="vp-btn vp-btn-green min-h-[38px] text-xs px-3">去橡木傢俬店逛逛</button>
+        </div>`;
+        strip.querySelector("#btnGoFurnitureShop")?.addEventListener("click", () => {
+          toggleDecorMode(false);
+          openShop("furniture");
+        });
+        return;
+      }
+
+      strip.innerHTML = owned.map((f) => {
+        const active = decorSelectedInvId === f.id;
+        return `<button data-inv="${f.id}" class="shrink-0 flex flex-col items-center gap-1 px-2.5 py-1.5 rounded-2xl border-2 transition-all cursor-pointer ${
+          active ? "bg-[#fff2be] border-[#d99518] shadow-md scale-[1.03]" : "bg-[#fffdf7] border-[#e0cb9f] hover:border-[#b78a56]"
+        }" style="min-width:86px;min-height:78px;">
+          <div class="relative w-11 h-11 flex items-center justify-center">
+            <img src="${renderFurnitureDataURL(f.id, 72)}" alt="${esc(f.name)}" class="w-11 h-11 object-contain" />
+            <span class="absolute -top-1 -right-2 px-1.5 py-0.5 rounded-full text-xs font-extrabold bg-[#4e9953] text-white leading-none">×${state.inventory[f.id]}</span>
+          </div>
+          <span class="text-xs font-bold text-[#3d2c1e] whitespace-nowrap">${esc(f.name)}</span>
+        </button>`;
+      }).join("");
+
+      strip.querySelectorAll("[data-inv]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          AudioFX.click();
+          decorSelectedInvId = btn.dataset.inv;
+          decorSelectedPlacedUid = null;
+          renderDecorDock();
+        });
+      });
+    }
+
+    // =========================================================================
+    // 6. MODAL MANAGER & SHARED COMPLETION / RECORD HELPER
+    // =========================================================================
+    const modalLayer = document.getElementById("modalLayer");
+    let modalCleanup = null;
+
+    function openModal(id, html, onMount) {
+      if (modalCleanup) { modalCleanup(); modalCleanup = null; }
+      activeModal = id;
+      modalLayer.innerHTML = `<div class="vp-backdrop" id="vpBackdrop">${html}</div>`;
+      modalLayer.querySelector("#vpBackdrop").addEventListener("click", (e) => {
+        if (e.target.id === "vpBackdrop" && id !== "optics") closeModal();
+      });
+      if (onMount) modalCleanup = onMount(modalLayer) || null;
+    }
+
+    function closeModal() {
+      if (modalCleanup) { modalCleanup(); modalCleanup = null; }
+      activeModal = null;
+      modalLayer.innerHTML = "";
+    }
+
+    function openShop(shopId) {
+      if (decorMode) toggleDecorMode(false);
+      if (shopId === "grocery") openGroceryGame();
+      else if (shopId === "bakery") openBakeryGame();
+      else if (shopId === "optics") openOpticsGame();
+      else if (shopId === "furniture") openFurnitureShop();
+    }
+
+    function finishSession({ game, modeLabel, level, trials, correct, reactionMsList, startTime, coinsEarned, details = "" }) {
+      const durationSec = Math.max(1, Math.round((Date.now() - startTime) / 1000));
+      const acc = trials > 0 ? Math.round((correct / trials) * 100) : 0;
+      const avgMs = reactionMsList.length
+        ? Math.round(reactionMsList.reduce((a, b) => a + b, 0) / reactionMsList.length)
+        : 0;
+      state.profile.coins += coinsEarned;
+      state.records.unshift({
+        id: "r_" + Date.now(),
+        timestamp: Date.now(),
+        game,
+        gameLabel: GAME_LABELS[game],
+        modeLabel,
+        level,
+        trials,
+        correct,
+        firstTryAccuracy: acc,
+        avgReactionMs: avgMs,
+        durationSec,
+        coinsEarned,
+        details,
+      });
+      saveState();
+      AudioFX.fanfare();
+      return { acc, avgMs, durationSec };
+    }
+
+    function renderCompletionCard({ icon, title, shopId, acc, avgMs, durationSec, coinsEarned, onReplay }) {
+      const stars = acc >= 85 ? 3 : acc >= 60 ? 2 : 1;
+      const starStr = "⭐".repeat(stars) + "☆".repeat(3 - stars);
+      const html = `
+        <div class="vp-panel vp-pop w-full max-w-md p-6 text-center space-y-4">
+          <div class="text-5xl">${icon}</div>
+          <h2 class="text-2xl font-extrabold text-[#4a321b]">${esc(title)}</h2>
+          <div class="text-3xl tracking-widest">${starStr}</div>
+          <div class="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-[#fff3c2] border-2 border-[#d49725] text-lg font-extrabold text-[#7d4e07]">
+            <span>獲得</span><span>🪙 +${coinsEarned}</span><span>金幣！</span>
+          </div>
+          <div class="grid grid-cols-3 gap-2 pt-1">
+            <div class="vp-card p-3">
+              <div class="text-xs font-bold text-[#6e5540]">準確率</div>
+              <div class="text-xl font-extrabold text-[#387c3e] tabular-nums">${acc}%</div>
+            </div>
+            <div class="vp-card p-3">
+              <div class="text-xs font-bold text-[#6e5540]">平均反應</div>
+              <div class="text-xl font-extrabold text-[#4858a1] tabular-nums">${(avgMs / 1000).toFixed(1)}s</div>
+            </div>
+            <div class="vp-card p-3">
+              <div class="text-xs font-bold text-[#6e5540]">練習時間</div>
+              <div class="text-xl font-extrabold text-[#a06b39] tabular-nums">${durationSec}s</div>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center justify-center gap-2.5 pt-2">
+            <button id="btnReplayGame" class="vp-btn vp-btn-gold">再玩一次</button>
+            <button id="btnBackToPark" class="vp-btn vp-btn-green">回到莊園</button>
+          </div>
+        </div>
+      `;
+      openModal(shopId + "_done", html, (root) => {
+        root.querySelector("#btnReplayGame").addEventListener("click", () => { AudioFX.click(); onReplay(); });
+        root.querySelector("#btnBackToPark").addEventListener("click", () => { AudioFX.click(); closeModal(); });
+      });
+    }
+
+    // =========================================================================
+    // 7. MINI-GAME 1: 🌰 松果雜貨店 (Visual Search & Discrimination)
+    // =========================================================================
+    function svgGroceryItem(item, sizePx = 64) {
+      const { kind, color = "#e06d53", flip = false, rot = 0, mod = "none" } = item;
+      const tf = `transform="translate(40 40) rotate(${rot}) scale(${flip ? -1 : 1} 1) translate(-40 -40)"`;
+      let body = "";
+      if (kind === "mushroom") {
+        const spots = mod === "missing"
+          ? `<circle cx="30" cy="30" r="4.5" fill="#fffaf0"/>`
+          : `<circle cx="28" cy="30" r="4.5" fill="#fffaf0"/><circle cx="46" cy="26" r="5" fill="#fffaf0"/><circle cx="54" cy="37" r="3.5" fill="#fffaf0"/>`;
+        body = `<rect x="30" y="42" width="20" height="26" rx="9" fill="#f6e6cb" stroke="#8a6d48" stroke-width="3"/>
+          <path d="M14 44 C14 14 66 14 66 44 Z" fill="${color}" stroke="#59281e" stroke-width="3"/>${spots}`;
+      } else if (kind === "cup") {
+        const stripe = mod === "missing" ? "" : `<rect x="20" y="40" width="32" height="8" fill="#ffe275"/>`;
+        const handle = mod === "mirror_handle"
+          ? `<path d="M22 30 C8 30 8 54 22 54" fill="none" stroke="${color}" stroke-width="6"/>`
+          : `<path d="M50 30 C64 30 64 54 50 54" fill="none" stroke="${color}" stroke-width="6"/>`;
+        body = `${handle}<rect x="20" y="22" width="32" height="44" rx="8" fill="${color}" stroke="#4e3422" stroke-width="3"/>
+          ${stripe}<ellipse cx="36" cy="23" rx="16" ry="5" fill="#fff5df" stroke="#4e3422" stroke-width="2.5"/>`;
+      } else if (kind === "berry") {
+        const leaf = mod === "missing" ? "" : `<path d="M40 20 C30 8 20 14 26 24 Z" fill="#56a85c"/><path d="M40 20 C50 8 60 14 54 24 Z" fill="#68bf6d"/>`;
+        body = `${leaf}<path d="M22 26 C22 54 34 68 40 68 C46 68 58 54 58 26 C50 20 30 20 22 26 Z" fill="${color}" stroke="#611e2a" stroke-width="3"/>
+          <circle cx="33" cy="36" r="2.6" fill="#ffe48a"/><circle cx="47" cy="36" r="2.6" fill="#ffe48a"/><circle cx="40" cy="48" r="2.6" fill="#ffe48a"/>`;
+      } else if (kind === "fish") {
+        // Directional fish facing RIGHT by default
+        body = `<path d="M12 40 L26 24 L26 56 Z" fill="${color}" stroke="#274b5e" stroke-width="3"/>
+          <ellipse cx="44" cy="40" rx="22" ry="15" fill="${color}" stroke="#274b5e" stroke-width="3"/>
+          <circle cx="55" cy="36" r="4" fill="#ffffff"/><circle cx="56.5" cy="36" r="2" fill="#222"/>
+          <path d="M38 42 Q42 46 38 49" fill="none" stroke="#fff" stroke-width="2.5"/>`;
+      } else if (kind === "donut") {
+        // Landolt-C inspired smiling donut opening RIGHT by default
+        body = `<circle cx="40" cy="40" r="24" fill="none" stroke="${color}" stroke-width="14" stroke-linecap="round"/>
+          <circle cx="40" cy="40" r="24" fill="none" stroke="#5e391b" stroke-width="2" stroke-dasharray="120 34" transform="rotate(24 40 40)"/>
+          <rect x="44" y="31" width="30" height="18" fill="#fffdf7"/>`;
+      } else {
+        // acorn
+        const hatDot = mod === "missing" ? "" : `<circle cx="40" cy="14" r="4" fill="#704724"/>`;
+        body = `${hatDot}<path d="M24 34 C24 62 40 68 40 68 C40 68 56 62 56 34 Z" fill="#e5ab67" stroke="#6b421f" stroke-width="3"/>
+          <path d="M18 34 C18 16 62 16 62 34 Z" fill="${color}" stroke="#4e2e14" stroke-width="3"/>`;
+      }
+      return `<svg width="${sizePx}" height="${sizePx}" viewBox="0 0 80 80" aria-hidden="true"><g ${tf}>${body}</g></svg>`;
+    }
+
+    function openGroceryGame() {
+      const cfg = state.settings.grocery;
+      const lvl = clamp(cfg.level, 1, 5);
+      const totalRounds = clamp(cfg.rounds, 3, 12);
+      const sizePx = cfg.targetSize === "large" ? 76 : cfg.targetSize === "small" ? 48 : 62;
+
+      let round = 0;
+      let correctRounds = 0;
+      let hadMistakeInRound = false;
+      const reactionMsList = [];
+      let roundStart = 0;
+      const startTime = Date.now();
+      let current = null;
+
+      function buildRound() {
+        let type = cfg.mode;
+        if (type === "mixed") type = ["search", "odd", "direction"][round % 3];
+
+        const colors = ["#e06d53", "#4ca3d9", "#72b85f", "#f0a943", "#b874d4"];
+        if (type === "search") {
+          const gridSizes = [[3, 2], [3, 3], [4, 3], [4, 4], [5, 4]];
+          const [cols, rows] = gridSizes[lvl - 1];
+          const total = cols * rows;
+          const targetCount = Math.min(4, 2 + Math.floor((lvl - 1) / 2));
+          const kind = pick(["mushroom", "cup", "berry", "acorn"]);
+          const targetColor = pick(colors);
+          const otherColors = colors.filter((c) => c !== targetColor);
+          const target = { kind, color: targetColor, flip: false, rot: 0, mod: "none", isTarget: true };
+          const items = [];
+          for (let i = 0; i < targetCount; i++) items.push({ ...target, found: false });
+          while (items.length < total) {
+            const v = randInt(0, 2);
+            const distractor = {
+              kind,
+              color: v === 0 ? pick(otherColors) : targetColor,
+              flip: v === 1 && kind !== "mushroom" && kind !== "berry",
+              rot: v === 2 ? (pick([-1, 1]) * 35) : 0,
+              mod: v === 1 ? "missing" : (kind === "cup" ? "mirror_handle" : "missing"),
+              isTarget: false,
+            };
+            items.push(distractor);
+          }
+          return { type, cols, total, target, targetCount, foundCount: 0, items: shuffle(items) };
+        } else if (type === "odd") {
+          const counts = [4, 6, 9, 12, 16];
+          const colsArr = [2, 3, 3, 4, 4];
+          const total = counts[lvl - 1];
+          const cols = colsArr[lvl - 1];
+          const kind = pick(["mushroom", "cup", "berry", "acorn"]);
+          const color = pick(colors);
+          const base = { kind, color, flip: false, rot: 0, mod: "none", isTarget: false };
+          const oddMod = kind === "cup" ? pick(["missing", "mirror_handle"]) : "missing";
+          const oddColor = lvl <= 2 ? pick(colors.filter((c) => c !== color)) : color;
+          const items = Array.from({ length: total - 1 }, () => ({ ...base }));
+          items.push({ kind, color: oddColor, flip: false, rot: oddColor === color && kind === "acorn" ? 18 : 0, mod: oddMod, isTarget: true });
+          return { type, cols, total, items: shuffle(items), foundCount: 0, targetCount: 1 };
+        } else {
+          // Direction discrimination (fish / Landolt-C donut)
+          const gridSizes = [[3, 2], [3, 3], [4, 3], [4, 4], [5, 4]];
+          const [cols, rows] = gridSizes[lvl - 1];
+          const total = cols * rows;
+          const dirs = [0, 90, 180, 270];
+          const dirLabels = { 0: "向右", 90: "向下", 180: "向左", 270: "向上" };
+          const targetRot = pick(dirs);
+          const kind = round % 2 === 0 ? "fish" : "donut";
+          const color = kind === "fish" ? "#4aa3d8" : "#d9823b";
+          const targetCount = Math.min(4, 2 + Math.floor(lvl / 2));
+          const target = { kind, color, rot: targetRot, dirLabel: dirLabels[targetRot] };
+          const items = [];
+          for (let i = 0; i < targetCount; i++) items.push({ ...target, isTarget: true, found: false });
+          while (items.length < total) {
+            const d = pick(dirs.filter((x) => x !== targetRot));
+            items.push({ kind, color, rot: d, isTarget: false });
+          }
+          return { type, cols, total, target, targetCount, foundCount: 0, items: shuffle(items) };
+        }
+      }
+
+      function renderRound() {
+        current = buildRound();
+        hadMistakeInRound = false;
+        roundStart = Date.now();
+        const promptArea = current.type === "search"
+          ? `<div class="flex items-center justify-center gap-3 px-4 py-2 rounded-2xl bg-[#fff3d1] border-2 border-[#e0b86c]">
+               <div class="bg-white rounded-xl p-1 border-2 border-[#e2cfa9]">${svgGroceryItem(current.target, 56)}</div>
+               <div class="text-left">
+                 <div class="text-sm sm:text-base font-extrabold text-[#4a321b]">找出全部一模一樣的物品！</div>
+                 <div class="text-xs font-bold text-[#8a5d24]">已找到：<span id="grFound">0</span> / ${current.targetCount}</div>
+               </div>
+             </div>`
+          : current.type === "odd"
+            ? `<div class="flex items-center justify-center gap-3 px-4 py-2.5 rounded-2xl bg-[#fff3d1] border-2 border-[#e0b86c]">
+                 <span class="text-2xl">🔍</span>
+                 <div class="text-sm sm:text-base font-extrabold text-[#4a321b]">火眼金睛！找出唯一不同的那一個！</div>
+               </div>`
+            : `<div class="flex items-center justify-center gap-3 px-4 py-2 rounded-2xl bg-[#e3f4ff] border-2 border-[#7bb5db]">
+                 <div class="bg-white rounded-xl p-1 border-2 border-[#9ecae6]">${svgGroceryItem(current.target, 54)}</div>
+                 <div class="text-left">
+                   <div class="text-sm sm:text-base font-extrabold text-[#244e69]">找出所有「${current.target.dirLabel}」的${current.target.kind === "fish" ? "小魚" : "甜甜圈"}！</div>
+                   <div class="text-xs font-bold text-[#3d7396]">已找到：<span id="grFound">0</span> / ${current.targetCount}</div>
+                 </div>
+               </div>`;
+
+        const html = `
+          <div class="vp-panel vp-pop w-full max-w-3xl max-h-[92vh] flex flex-col p-4 sm:p-5 gap-3">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="text-2xl">🌰</span>
+                <div>
+                  <h2 class="text-lg sm:text-xl font-extrabold leading-tight">松果雜貨店 · ${MODE_LABELS.grocery[current.type]}</h2>
+                  <div class="text-xs font-bold text-[#6e5540]">難度 Lv.${lvl} · 第 ${round + 1} / ${totalRounds} 題</div>
+                </div>
+              </div>
+              <button id="btnCloseModal" class="vp-btn min-h-[40px] px-3 text-xs">離開</button>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-[#efe1c5] overflow-hidden">
+              <div class="h-full bg-[#56a85c] transition-all duration-300" style="width:${(round / totalRounds) * 100}%"></div>
+            </div>
+            ${promptArea}
+            <div class="vp-scroll flex-1 overflow-y-auto p-1">
+              <div class="grid gap-2.5" style="grid-template-columns:repeat(${current.cols}, minmax(0, 1fr));">
+                ${current.items.map((it, idx) => `
+                  <button data-idx="${idx}" class="vp-game-tile p-1.5" style="min-height:${Math.max(76, sizePx + 20)}px;">
+                    ${svgGroceryItem(it, sizePx)}
+                  </button>
+                `).join("")}
+              </div>
+            </div>
+          </div>
+        `;
+
+        openModal("grocery", html, (root) => {
+          root.querySelector("#btnCloseModal").addEventListener("click", () => { AudioFX.click(); closeModal(); });
+          root.querySelectorAll("[data-idx]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const idx = Number(btn.dataset.idx);
+              const it = current.items[idx];
+              if (!it || it.found) return;
+              if (it.isTarget) {
+                it.found = true;
+                current.foundCount += 1;
+                btn.classList.add("is-found");
+                AudioFX.correct();
+                const foundEl = root.querySelector("#grFound");
+                if (foundEl) foundEl.textContent = current.foundCount;
+                if (current.foundCount >= current.targetCount) {
+                  reactionMsList.push(Date.now() - roundStart);
+                  if (!hadMistakeInRound) correctRounds += 1;
+                  round += 1;
+                  setTimeout(() => {
+                    if (activeModal !== "grocery") return;
+                    if (round >= totalRounds) {
+                      const coins = 25 + lvl * 5 + Math.round((correctRounds / totalRounds) * 10);
+                      const stats = finishSession({
+                        game: "grocery",
+                        modeLabel: MODE_LABELS.grocery[cfg.mode],
+                        level: lvl,
+                        trials: totalRounds,
+                        correct: correctRounds,
+                        reactionMsList,
+                        startTime,
+                        coinsEarned: coins,
+                        details: `圖案大小:${cfg.targetSize}`,
+                      });
+                      renderCompletionCard({
+                        icon: "🌰", title: "松果雜貨店訓練完成！", shopId: "grocery",
+                        ...stats, coinsEarned: coins, onReplay: openGroceryGame,
+                      });
+                    } else renderRound();
+                  }, 460);
+                }
+              } else {
+                hadMistakeInRound = true;
+                AudioFX.wrong();
+                btn.classList.add("is-wrong", "vp-wobble");
+                setTimeout(() => btn.classList.remove("is-wrong", "vp-wobble"), 420);
+              }
+            });
+          });
+        });
+      }
+
+      renderRound();
+    }
+
+    // =========================================================================
+    // 8. MINI-GAME 2: 暖暖麵包店 (Visual Memory & Spatial Arrangement)
+    // =========================================================================
+    const PASTRIES = [
+      { id: "croissant", name: "可頌", bg: "#fff1d6", svg: `<svg viewBox="0 0 64 64" class="w-12 h-12"><path d="M10 42 C10 20 54 20 54 42 C46 38 40 46 32 46 C24 46 18 38 10 42 Z" fill="#e8a145" stroke="#7d4a14" stroke-width="3"/><path d="M24 26 L26 42 M40 26 L38 42" stroke="#b56e1d" stroke-width="2.5"/></svg>` },
+      { id: "cake", name: "草莓蛋糕", bg: "#ffe5eb", svg: `<svg viewBox="0 0 64 64" class="w-12 h-12"><path d="M14 28 L50 28 L50 50 L14 50 Z" fill="#fff5df" stroke="#8a5a32" stroke-width="3"/><path d="M14 36 L50 36 L50 42 L14 42 Z" fill="#ff9eb5"/><circle cx="32" cy="22" r="9" fill="#e84b65" stroke="#7a1b2b" stroke-width="2.5"/><path d="M32 13 Q36 8 40 12" stroke="#48964c" stroke-width="3" fill="none"/></svg>` },
+      { id: "donut", name: "糖霜甜甜圈", bg: "#f3e6ff", svg: `<svg viewBox="0 0 64 64" class="w-12 h-12"><circle cx="32" cy="34" r="20" fill="#e3a65d" stroke="#7a4c1d" stroke-width="3"/><path d="M14 30 C16 14 48 14 50 30 C46 36 40 28 32 34 C24 28 18 36 14 30 Z" fill="#ff8ec4"/><circle cx="32" cy="34" r="7" fill="#fffdf7" stroke="#7a4c1d" stroke-width="2.5"/><circle cx="24" cy="22" r="2" fill="#ffe156"/><circle cx="40" cy="22" r="2" fill="#63d2ff"/></svg>` },
+      { id: "cookie", name: "抹茶餅乾", bg: "#e3f5df", svg: `<svg viewBox="0 0 64 64" class="w-12 h-12"><circle cx="32" cy="34" r="20" fill="#78b865" stroke="#36632b" stroke-width="3"/><circle cx="25" cy="28" r="3" fill="#4f3520"/><circle cx="40" cy="29" r="2.8" fill="#4f3520"/><circle cx="31" cy="42" r="3" fill="#4f3520"/><circle cx="43" cy="40" r="2.2" fill="#4f3520"/></svg>` },
+      { id: "pudding", name: "焦糖布丁", bg: "#fff5d4", svg: `<svg viewBox="0 0 64 64" class="w-12 h-12"><path d="M18 48 L22 20 L42 20 L46 48 Z" fill="#ffd966" stroke="#8a5a18" stroke-width="3"/><path d="M21 28 C21 16 43 16 43 28 C38 32 26 32 21 28 Z" fill="#8f4f1c"/><ellipse cx="32" cy="50" rx="22" ry="6" fill="#fffaf0" stroke="#9e8769" stroke-width="2.5"/></svg>` },
+      { id: "berry_tart", name: "藍莓塔", bg: "#e4ecff", svg: `<svg viewBox="0 0 64 64" class="w-12 h-12"><path d="M12 34 L52 34 L46 50 L18 50 Z" fill="#dfa55e" stroke="#7a4c1d" stroke-width="3"/><circle cx="23" cy="28" r="7" fill="#526fd4"/><circle cx="33" cy="24" r="7.5" fill="#455fb8"/><circle cx="42" cy="29" r="6.5" fill="#6380e3"/></svg>` },
+    ];
+    const PASTRY_MAP = Object.fromEntries(PASTRIES.map((p) => [p.id, p]));
+
+    function openBakeryGame() {
+      const cfg = state.settings.bakery;
+      const lvl = clamp(cfg.level, 1, 5);
+      const totalRounds = clamp(cfg.rounds, 3, 10);
+
+      let round = 0;
+      let correctRounds = 0;
+      const reactionMsList = [];
+      const startTime = Date.now();
+      let roundTimer = null;
+
+      function clearRoundTimer() {
+        if (roundTimer) { clearInterval(roundTimer); clearTimeout(roundTimer); roundTimer = null; }
+      }
+
+      function nextRound() {
+        clearRoundTimer();
+        let mode = cfg.mode;
+        if (mode === "mixed") mode = round % 2 === 0 ? "spatial" : "sequence";
+        if (mode === "sequence") playSequenceRound();
+        else playSpatialRound();
+      }
+
+      function playSpatialRound() {
+        const specs = [
+          { cols: 2, rows: 2, count: 2, autoSec: 5 },
+          { cols: 3, rows: 3, count: 3, autoSec: 4.5 },
+          { cols: 3, rows: 3, count: 4, autoSec: 4 },
+          { cols: 4, rows: 3, count: 5, autoSec: 3.5 },
+          { cols: 4, rows: 4, count: 6, autoSec: 3 },
+        ][lvl - 1];
+        const showSec = cfg.showTimeSec > 0 ? cfg.showTimeSec : specs.autoSec;
+        const totalCells = specs.cols * specs.rows;
+        const chosenCells = shuffle(Array.from({ length: totalCells }, (_, i) => i)).slice(0, specs.count);
+        const chosenPastries = shuffle(PASTRIES).slice(0, specs.count);
+        const answer = {};
+        chosenCells.forEach((cIdx, i) => { answer[cIdx] = chosenPastries[i].id; });
+
+        let phase = "memorize";
+        let placed = {}; // cellIdx -> pastryId
+        let selectedPastryId = chosenPastries[0].id;
+        let recallStart = 0;
+
+        function render(remainingMs = showSec * 1000) {
+          const placedIds = new Set(Object.values(placed));
+          const allPlaced = Object.keys(placed).length === specs.count;
+          const pct = clamp((remainingMs / (showSec * 1000)) * 100, 0, 100);
+
+          const html = `
+            <div class="vp-panel vp-pop w-full max-w-2xl max-h-[92vh] flex flex-col p-4 sm:p-5 gap-3">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="text-2xl">🥐</span>
+                  <div>
+                    <h2 class="text-lg sm:text-xl font-extrabold leading-tight">暖暖麵包店 · 空間位置記憶</h2>
+                    <div class="text-xs font-bold text-[#6e5540]">難度 Lv.${lvl} · 第 ${round + 1} / ${totalRounds} 題</div>
+                  </div>
+                </div>
+                <button id="btnCloseModal" class="vp-btn min-h-[40px] px-3 text-xs">離開</button>
+              </div>
+              <div class="w-full h-2.5 rounded-full bg-[#efe1c5] overflow-hidden">
+                <div class="h-full bg-[#f0ad5e] transition-all duration-300" style="width:${(round / totalRounds) * 100}%"></div>
+              </div>
+
+              ${phase === "memorize" ? `
+                <div class="flex items-center justify-between gap-3 px-4 py-2 rounded-2xl bg-[#fff4d8] border-2 border-[#e5bd73]">
+                  <div class="text-sm font-extrabold text-[#5c3e16]">👀 請記住每款點心的位置！</div>
+                  <button id="btnReadyNow" class="vp-btn vp-btn-gold min-h-[38px] text-xs px-3">我記好了！</button>
+                </div>
+                <div class="w-full h-2 rounded-full bg-[#f2e2c2] overflow-hidden">
+                  <div id="memTimerBar" class="h-full bg-[#e07a5f]" style="width:${pct}%"></div>
+                </div>
+              ` : phase === "recall" ? `
+                <div class="flex items-center justify-between gap-3 px-4 py-2 rounded-2xl bg-[#e7f7e3] border-2 border-[#7bb57d]">
+                  <div class="text-sm font-extrabold text-[#2b632e]">🧁 點選烤盤空格，把點心放回原位！</div>
+                  <button id="btnSubmitTray" class="vp-btn vp-btn-green min-h-[38px] text-xs px-4" ${allPlaced ? "" : "disabled"}>送出餐點！</button>
+                </div>
+              ` : `
+                <div id="bkResultBanner" class="px-4 py-2 rounded-2xl text-center text-sm font-extrabold"></div>
+              `}
+
+              <div class="mx-auto w-full max-w-[460px] p-3 rounded-2xl bg-[#c9955e] border-4 border-[#8c5d30] shadow-inner">
+                <div class="grid gap-2.5" style="grid-template-columns:repeat(${specs.cols}, minmax(0, 1fr));">
+                  ${Array.from({ length: totalCells }, (_, cIdx) => {
+                    const showPid = phase === "memorize" ? answer[cIdx] : placed[cIdx];
+                    const correctPid = answer[cIdx];
+                    let extraClass = "";
+                    if (phase === "result") {
+                      if (placed[cIdx] && placed[cIdx] === correctPid) extraClass = "is-found";
+                      else if (placed[cIdx] && placed[cIdx] !== correctPid) extraClass = "is-wrong";
+                      else if (correctPid && !placed[cIdx]) extraClass = "is-selected";
+                    }
+                    const displayPid = phase === "result" && !placed[cIdx] && correctPid ? correctPid : showPid;
+                    const p = displayPid ? PASTRY_MAP[displayPid] : null;
+                    return `<button data-cell="${cIdx}" class="vp-game-tile min-h-[76px] sm:min-h-[84px] flex-col gap-0.5 ${extraClass}" style="${p ? `background:${p.bg}` : "background:#f6ebd5"}">
+                      ${p ? `${p.svg}<span class="text-xs font-bold text-[#5a412c]">${phase === "result" && !placed[cIdx] ? "正解:" : ""}${p.name}</span>` : ""}
+                    </button>`;
+                  }).join("")}
+                </div>
+              </div>
+
+              ${phase === "recall" ? `
+                <div class="flex flex-wrap items-center justify-center gap-2 pt-1">
+                  ${chosenPastries.map((p) => {
+                    const isUsed = placedIds.has(p.id);
+                    const isSel = selectedPastryId === p.id && !isUsed;
+                    return `<button data-pastry="${p.id}" class="flex flex-col items-center justify-center px-3 py-1.5 rounded-2xl border-2 min-w-[74px] cursor-pointer transition-all ${
+                      isUsed ? "opacity-35 bg-[#f2e8d4] border-[#d4c2a1]" : isSel ? "bg-[#fff2be] border-[#d99518] scale-105 shadow-md" : "bg-white border-[#dfc89e]"
+                    }">
+                      ${p.svg}<span class="text-xs font-bold">${p.name}</span>
+                    </button>`;
+                  }).join("")}
+                </div>
+              ` : ""}
+            </div>
+          `;
+
+          openModal("bakery", html, (root) => {
+            root.querySelector("#btnCloseModal").addEventListener("click", () => { clearRoundTimer(); AudioFX.click(); closeModal(); });
+            if (phase === "memorize") {
+              root.querySelector("#btnReadyNow").addEventListener("click", () => {
+                clearRoundTimer();
+                AudioFX.click();
+                phase = "recall";
+                recallStart = Date.now();
+                render(0);
+              });
+            } else if (phase === "recall") {
+              root.querySelectorAll("[data-pastry]").forEach((btn) => {
+                btn.addEventListener("click", () => {
+                  const pid = btn.dataset.pastry;
+                  if (placedIds.has(pid)) return;
+                  AudioFX.click();
+                  selectedPastryId = pid;
+                  render(0);
+                });
+              });
+              root.querySelectorAll("[data-cell]").forEach((btn) => {
+                btn.addEventListener("click", () => {
+                  const cIdx = Number(btn.dataset.cell);
+                  if (placed[cIdx]) {
+                    const removed = placed[cIdx];
+                    delete placed[cIdx];
+                    selectedPastryId = removed;
+                    AudioFX.click();
+                    render(0);
+                  } else if (selectedPastryId) {
+                    placed[cIdx] = selectedPastryId;
+                    AudioFX.place();
+                    const stillLeft = chosenPastries.find((p) => !Object.values(placed).includes(p.id));
+                    selectedPastryId = stillLeft ? stillLeft.id : null;
+                    render(0);
+                  }
+                });
+              });
+              root.querySelector("#btnSubmitTray")?.addEventListener("click", () => {
+                reactionMsList.push(Date.now() - recallStart);
+                let okCount = 0;
+                chosenCells.forEach((cIdx) => { if (placed[cIdx] === answer[cIdx]) okCount += 1; });
+                const perfect = okCount === specs.count;
+                if (perfect) { correctRounds += 1; AudioFX.correct(); } else AudioFX.wrong();
+                phase = "result";
+                render(0);
+                const banner = modalLayer.querySelector("#bkResultBanner");
+                if (banner) {
+                  banner.className = `px-4 py-2 rounded-2xl text-center text-sm font-extrabold ${perfect ? "bg-[#e3f7e1] text-[#2c6e2f]" : "bg-[#fff1dc] text-[#945314]"}`;
+                  banner.textContent = perfect ? "太厲害了！全部擺放正確！✨" : `答對 ${okCount} / ${specs.count} 個位置，黃色格子是原本的位置喔！`;
+                }
+                round += 1;
+                roundTimer = setTimeout(() => {
+                  if (activeModal !== "bakery") return;
+                  if (round >= totalRounds) finishBakery();
+                  else nextRound();
+                }, perfect ? 950 : 1750);
+              });
+            }
+          });
+        }
+
+        render(showSec * 1000);
+        const memStart = Date.now();
+        roundTimer = setInterval(() => {
+          const left = showSec * 1000 - (Date.now() - memStart);
+          const bar = modalLayer.querySelector("#memTimerBar");
+          if (bar) bar.style.width = clamp((left / (showSec * 1000)) * 100, 0, 100) + "%";
+          if (left <= 0) {
+            clearRoundTimer();
+            phase = "recall";
+            recallStart = Date.now();
+            render(0);
+          }
+        }, 60);
+      }
+
+      function playSequenceRound() {
+        const btnCount = lvl <= 2 ? 4 : 6;
+        const seqLen = clamp(2 + lvl, 3, 7);
+        const pastries = PASTRIES.slice(0, btnCount);
+        const seq = Array.from({ length: seqLen }, () => randInt(0, btnCount - 1));
+        let userIdx = 0;
+        let showing = true;
+        let inputStart = 0;
+
+        const html = `
+          <div class="vp-panel vp-pop w-full max-w-xl p-5 flex flex-col gap-3">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="text-2xl">🥐</span>
+                <div>
+                  <h2 class="text-lg sm:text-xl font-extrabold leading-tight">暖暖麵包店 · 順序記憶</h2>
+                  <div class="text-xs font-bold text-[#6e5540]">難度 Lv.${lvl} · 第 ${round + 1} / ${totalRounds} 題</div>
+                </div>
+              </div>
+              <button id="btnCloseModal" class="vp-btn min-h-[40px] px-3 text-xs">離開</button>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-[#efe1c5] overflow-hidden">
+              <div class="h-full bg-[#f0ad5e] transition-all duration-300" style="width:${(round / totalRounds) * 100}%"></div>
+            </div>
+            <div id="seqStatus" class="text-center py-2.5 rounded-2xl bg-[#fff4d8] border-2 border-[#e5bd73] text-sm font-extrabold text-[#5c3e16]">
+              👀 請看亮起來的順序…
+            </div>
+            <div class="grid gap-3 py-2" style="grid-template-columns:repeat(${btnCount === 4 ? 2 : 3}, minmax(0, 1fr));">
+              ${pastries.map((p, i) => `
+                <button data-seq="${i}" class="vp-game-tile flex-col gap-1 min-h-[100px]" style="background:${p.bg}">
+                  ${p.svg}<span class="text-xs font-bold">${p.name}</span>
+                </button>
+              `).join("")}
+            </div>
+          </div>
+        `;
+
+        openModal("bakery", html, (root) => {
+          root.querySelector("#btnCloseModal").addEventListener("click", () => { clearRoundTimer(); AudioFX.click(); closeModal(); });
+          const btns = [...root.querySelectorAll("[data-seq]")];
+          const status = root.querySelector("#seqStatus");
+
+          let step = 0;
+          function flashNext() {
+            if (activeModal !== "bakery") return;
+            if (step >= seq.length) {
+              showing = false;
+              inputStart = Date.now();
+              status.textContent = `輪到你了！請依序點選（0 / ${seq.length}）`;
+              status.className = "text-center py-2.5 rounded-2xl bg-[#e7f7e3] border-2 border-[#7bb57d] text-sm font-extrabold text-[#2b632e]";
+              return;
+            }
+            const b = btns[seq[step]];
+            b.classList.add("is-lit");
+            AudioFX.note(seq[step]);
+            roundTimer = setTimeout(() => {
+              b.classList.remove("is-lit");
+              step += 1;
+              roundTimer = setTimeout(flashNext, 260);
+            }, Math.max(380, 620 - lvl * 45));
+          }
+          roundTimer = setTimeout(flashNext, 500);
+
+          btns.forEach((b) => {
+            b.addEventListener("click", () => {
+              if (showing) return;
+              const idx = Number(b.dataset.seq);
+              AudioFX.note(idx);
+              b.classList.add("is-lit");
+              setTimeout(() => b.classList.remove("is-lit"), 220);
+              if (idx === seq[userIdx]) {
+                userIdx += 1;
+                status.textContent = `答對了！繼續點選（${userIdx} / ${seq.length}）`;
+                if (userIdx >= seq.length) {
+                  showing = true;
+                  correctRounds += 1;
+                  reactionMsList.push(Date.now() - inputStart);
+                  AudioFX.correct();
+                  status.textContent = "全部順序都記對了！✨";
+                  round += 1;
+                  roundTimer = setTimeout(() => {
+                    if (activeModal !== "bakery") return;
+                    if (round >= totalRounds) finishBakery();
+                    else nextRound();
+                  }, 750);
+                }
+              } else {
+                showing = true;
+                reactionMsList.push(Date.now() - inputStart);
+                AudioFX.wrong();
+                b.classList.add("is-wrong", "vp-wobble");
+                status.textContent = "差一點點喔！下一題再試試看！";
+                status.className = "text-center py-2.5 rounded-2xl bg-[#fde5e4] border-2 border-[#d9534f] text-sm font-extrabold text-[#8c2a27]";
+                round += 1;
+                roundTimer = setTimeout(() => {
+                  if (activeModal !== "bakery") return;
+                  if (round >= totalRounds) finishBakery();
+                  else nextRound();
+                }, 950);
+              }
+            });
+          });
+        });
+      }
+
+      function finishBakery() {
+        const coins = 25 + lvl * 5 + Math.round((correctRounds / totalRounds) * 12);
+        const stats = finishSession({
+          game: "bakery",
+          modeLabel: MODE_LABELS.bakery[cfg.mode],
+          level: lvl,
+          trials: totalRounds,
+          correct: correctRounds,
+          reactionMsList,
+          startTime,
+          coinsEarned: coins,
+        });
+        renderCompletionCard({
+          icon: "🥐", title: "暖暖麵包店訓練完成！", shopId: "bakery",
+          ...stats, coinsEarned: coins, onReplay: openBakeryGame,
+        });
+      }
+
+      nextRound();
+    }
+
+    // =========================================================================
+    // 9. MINI-GAME 3: 👓 星光眼鏡屋 (Strict Anaglyph Dichoptic Training)
+    // =========================================================================
+    function drawFusionLockBorder(c, w, h, bgMode) {
+      const gray = "#808080";
+      const alt = bgMode === "black" ? "#c8c8c8" : "#3a3a3a";
+      c.save();
+      c.strokeStyle = gray;
+      c.lineWidth = 4;
+      c.strokeRect(10, 10, w - 20, h - 20);
+      // Corner checkerboard fusion locks visible to BOTH eyes
+      const corners = [[10, 10], [w - 30, 10], [10, h - 30], [w - 30, h - 30]];
+      corners.forEach(([cx, cy]) => {
+        c.fillStyle = alt; c.fillRect(cx, cy, 10, 10); c.fillRect(cx + 10, cy + 10, 10, 10);
+        c.fillStyle = gray; c.fillRect(cx + 10, cy, 10, 10); c.fillRect(cx, cy + 10, 10, 10);
+      });
+      // Mid-edge neutral tick marks
+      c.fillStyle = gray;
+      c.fillRect(w / 2 - 22, 6, 44, 8);
+      c.fillRect(w / 2 - 22, h - 14, 44, 8);
+      c.fillRect(6, h / 2 - 22, 8, 44);
+      c.fillRect(w - 14, h / 2 - 22, 8, 44);
+      c.restore();
+    }
+
+    function drawOpticShape(c, shape, cx, cy, r, color) {
+      c.save();
+      c.translate(cx, cy);
+      c.fillStyle = color;
+      c.strokeStyle = color;
+      c.lineWidth = Math.max(4, r * 0.22);
+      c.lineJoin = "round";
+      c.lineCap = "round";
+      if (shape === "star") {
+        drawStarPath(c, 0, 0, 5, r, r * 0.45);
+        c.fill();
+      } else if (shape === "heart") {
+        c.beginPath();
+        c.moveTo(0, r * 0.72);
+        c.bezierCurveTo(-r * 1.15, r * 0.1, -r * 0.9, -r * 0.95, 0, -r * 0.35);
+        c.bezierCurveTo(r * 0.9, -r * 0.95, r * 1.15, r * 0.1, 0, r * 0.72);
+        c.fill();
+      } else if (shape === "triangle") {
+        c.beginPath(); c.moveTo(0, -r * 0.9); c.lineTo(r * 0.92, r * 0.72); c.lineTo(-r * 0.92, r * 0.72); c.closePath(); c.fill();
+      } else if (shape === "square") {
+        roundRectPath(c, -r * 0.72, -r * 0.72, r * 1.44, r * 1.44, r * 0.18); c.fill();
+      } else if (shape === "diamond") {
+        c.beginPath(); c.moveTo(0, -r); c.lineTo(r * 0.8, 0); c.lineTo(0, r); c.lineTo(-r * 0.8, 0); c.closePath(); c.fill();
+      } else if (shape === "moon") {
+        c.beginPath(); c.arc(0, 0, r * 0.82, 0.35, Math.PI * 2 - 0.35);
+        c.arc(r * 0.38, -r * 0.1, r * 0.68, Math.PI * 2 - 0.65, 0.65, true);
+        c.closePath(); c.fill();
+      } else if (shape === "flower") {
+        for (let i = 0; i < 6; i++) {
+          const a = (i / 6) * Math.PI * 2;
+          c.beginPath(); c.arc(Math.cos(a) * r * 0.5, Math.sin(a) * r * 0.5, r * 0.38, 0, Math.PI * 2); c.fill();
+        }
+      }
+      c.restore();
+    }
+
+    function openOpticsGame() {
+      const cfg = state.settings.optics;
+      const lvl = clamp(cfg.level, 1, 5);
+      const totalRounds = clamp(cfg.rounds, 3, 12);
+      const presetLabel = (ANAGLYPH_PRESETS[cfg.preset]?.label) || (cfg.bgMode === "black" ? "自訂 · 黑底" : "自訂 · 白底");
+      const mode = cfg.mode || "catch";
+
+      let round = 0;
+      let correctCount = 0;
+      const reactionMsList = [];
+      const startTime = Date.now();
+      let rafId = null;
+      let drawerOpen = false;
+
+      const html = `
+        <div class="vp-panel vp-pop w-full max-w-4xl max-h-[94vh] flex flex-col p-3.5 sm:p-5 gap-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="text-2xl">👓</span>
+              <div>
+                <h2 class="text-lg sm:text-xl font-extrabold leading-tight">星光眼鏡屋 · ${MODE_LABELS.optics[mode]}</h2>
+                <div class="text-xs font-bold text-[#6e5540]">
+                  難度 Lv.${lvl} · 進度 <span id="opProgress">1</span> / ${totalRounds} ·
+                  <span id="opPresetBadge" class="px-2 py-0.5 rounded-full bg-[#e2e7fb] text-[#354487]">${esc(presetLabel)}</span>
+                </div>
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <button id="btnOpCalib" class="vp-btn vp-btn-indigo min-h-[40px] px-3 text-xs">🔧 濾鏡校準</button>
+              <button id="btnCloseModal" class="vp-btn min-h-[40px] px-3 text-xs">離開</button>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-2 px-3.5 py-1.5 rounded-xl bg-[#eef1fd] border border-[#c0c9f0] text-xs font-bold text-[#313e7a]">
+            <span>${mode === "catch" ? "請戴上紅綠／紅藍眼鏡！移動圓環套住移動的星星並停留 0.6 秒（或輕點捕捉）" : "請戴上眼鏡，對照上方圖案找出下方相同形狀（左右眼會各自看到不同顏色！）"}</span>
+          </div>
+
+          <div id="opCalibDrawer" class="hidden vp-card p-3 space-y-2"></div>
+
+          <div class="relative flex-1 flex items-center justify-center min-h-[360px]">
+            <canvas id="opticsCanvas" class="w-full max-w-[780px] rounded-2xl border-2 border-[#7a7a7a]" style="aspect-ratio:16/10; touch-action:none; cursor:crosshair;"></canvas>
+          </div>
+        </div>
+      `;
+
+      openModal("optics", html, (root) => {
+        const oCanvas = root.querySelector("#opticsCanvas");
+        const oCtx = oCanvas.getContext("2d");
+        const LW = 800, LH = 500;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        oCanvas.width = LW * dpr;
+        oCanvas.height = LH * dpr;
+
+        const progEl = root.querySelector("#opProgress");
+        const badgeEl = root.querySelector("#opPresetBadge");
+        const drawer = root.querySelector("#opCalibDrawer");
+
+        root.querySelector("#btnCloseModal").addEventListener("click", () => { AudioFX.click(); closeModal(); });
+        root.querySelector("#btnOpCalib").addEventListener("click", () => {
+          AudioFX.click();
+          drawerOpen = !drawerOpen;
+          drawer.classList.toggle("hidden", !drawerOpen);
+          if (drawerOpen) renderQuickCalibDrawer(drawer, () => {
+            badgeEl.textContent = (ANAGLYPH_PRESETS[state.settings.optics.preset]?.label) || (state.settings.optics.bgMode === "black" ? "自訂 · 黑底" : "自訂 · 白底");
+          });
+        });
+
+        function toOpticsXY(clientX, clientY) {
+          const r = oCanvas.getBoundingClientRect();
+          return { x: ((clientX - r.left) / r.width) * LW, y: ((clientY - r.top) / r.height) * LH };
+        }
+
+        function finishOptics() {
+          const coins = 30 + lvl * 6 + Math.round((correctCount / totalRounds) * 10);
+          const stats = finishSession({
+            game: "optics",
+            modeLabel: MODE_LABELS.optics[mode],
+            level: lvl,
+            trials: totalRounds,
+            correct: correctCount,
+            reactionMsList,
+            startTime,
+            coinsEarned: coins,
+            details: `${state.settings.optics.bgMode} / A:${state.settings.optics.eyeAColor} B:${state.settings.optics.eyeBColor} 對比:${state.settings.optics.dominantContrast}%`,
+          });
+          renderCompletionCard({
+            icon: "👓", title: "星光眼鏡屋雙眼訓練完成！", shopId: "optics",
+            ...stats, coinsEarned: coins, onReplay: openOpticsGame,
+          });
+        }
+
+        if (mode === "catch") {
+          const ringR = Math.max(30, 56 - lvl * 5);
+          const starR = Math.max(20, 38 - lvl * 3.5);
+          const spd = 48 + lvl * 30;
+          const ring = { x: LW * 0.35, y: LH * 0.5 };
+          let target = spawnStar();
+          let holdSec = 0;
+          let roundStart = Date.now();
+          let bursts = [];
+          let lastT = performance.now();
+
+          function spawnStar() {
+            const ang = rand(0.3, Math.PI * 2 - 0.3);
+            return {
+              x: rand(120, LW - 120),
+              y: rand(110, LH - 110),
+              vx: Math.cos(ang) * spd,
+              vy: Math.sin(ang) * spd,
+            };
+          }
+
+          function catchSuccess() {
+            reactionMsList.push(Date.now() - roundStart);
+            correctCount += 1;
+            AudioFX.correct();
+            bursts.push({ x: target.x, y: target.y, life: 0.45 });
+            round += 1;
+            if (round >= totalRounds) {
+              setTimeout(() => { if (activeModal === "optics") finishOptics(); }, 350);
+            } else {
+              progEl.textContent = round + 1;
+              target = spawnStar();
+              holdSec = 0;
+              roundStart = Date.now();
+            }
+          }
+
+          const onMove = (e) => {
+            const pt = toOpticsXY(e.clientX, e.clientY);
+            ring.x = clamp(pt.x, 42, LW - 42);
+            ring.y = clamp(pt.y, 42, LH - 42);
+          };
+          const onDown = (e) => {
+            onMove(e);
+            if (round < totalRounds && Math.hypot(ring.x - target.x, ring.y - target.y) <= ringR * 0.92) {
+              catchSuccess();
+            }
+          };
+          oCanvas.addEventListener("pointermove", onMove);
+          oCanvas.addEventListener("pointerdown", onDown);
+
+          function tickCatch(ts) {
+            if (activeModal !== "optics") return;
+            const dt = Math.min((ts - lastT) / 1000, 0.05);
+            lastT = ts;
+            const col = getEffectiveOpticsColors();
+
+            if (round < totalRounds) {
+              target.x += target.vx * dt;
+              target.y += target.vy * dt;
+              if (target.x < 70 || target.x > LW - 70) target.vx *= -1;
+              if (target.y < 70 || target.y > LH - 70) target.vy *= -1;
+              const dist = Math.hypot(ring.x - target.x, ring.y - target.y);
+              if (dist <= ringR * 0.85) {
+                holdSec += dt;
+                if (holdSec >= 0.6) catchSuccess();
+              } else {
+                holdSec = Math.max(0, holdSec - dt * 1.6);
+              }
+            }
+
+            // Pure optical background (NO tint/shadows)
+            oCtx.save();
+            oCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            oCtx.fillStyle = col.bgHex;
+            oCtx.fillRect(0, 0, LW, LH);
+
+            // Binocular fusion lock border
+            drawFusionLockBorder(oCtx, LW, LH, state.settings.optics.bgMode);
+
+            // Eye B Target Star (pure Target color)
+            if (round < totalRounds) {
+              oCtx.fillStyle = col.targetColor;
+              drawStarPath(oCtx, target.x, target.y, 5, starR, starR * 0.46);
+              oCtx.fill();
+            }
+
+            // Eye A Movable Catcher Ring with crosshairs (pure Prompt color)
+            oCtx.strokeStyle = col.promptColor;
+            oCtx.lineWidth = 5;
+            oCtx.beginPath(); oCtx.arc(ring.x, ring.y, ringR, 0, Math.PI * 2); oCtx.stroke();
+            oCtx.lineWidth = 3;
+            oCtx.beginPath();
+            oCtx.moveTo(ring.x - ringR - 10, ring.y); oCtx.lineTo(ring.x - ringR + 8, ring.y);
+            oCtx.moveTo(ring.x + ringR - 8, ring.y); oCtx.lineTo(ring.x + ringR + 10, ring.y);
+            oCtx.moveTo(ring.x, ring.y - ringR - 10); oCtx.lineTo(ring.x, ring.y - ringR + 8);
+            oCtx.moveTo(ring.x, ring.y + ringR - 8); oCtx.lineTo(ring.x, ring.y + ringR + 10);
+            oCtx.stroke();
+
+            // Neutral-gray fusion hold progress ring (visible to BOTH eyes)
+            if (holdSec > 0.02) {
+              oCtx.strokeStyle = "#808080";
+              oCtx.lineWidth = 6;
+              oCtx.beginPath();
+              oCtx.arc(ring.x, ring.y, ringR + 12, -Math.PI / 2, -Math.PI / 2 + clamp(holdSec / 0.6, 0, 1) * Math.PI * 2);
+              oCtx.stroke();
+            }
+
+            // Neutral gray catch bursts
+            for (let i = bursts.length - 1; i >= 0; i--) {
+              const b = bursts[i];
+              b.life -= dt;
+              const p = 1 - b.life / 0.45;
+              oCtx.strokeStyle = `rgba(128,128,128,${clamp(1 - p, 0, 1)})`;
+              oCtx.lineWidth = 4;
+              oCtx.beginPath(); oCtx.arc(b.x, b.y, 18 + p * 52, 0, Math.PI * 2); oCtx.stroke();
+              if (b.life <= 0) bursts.splice(i, 1);
+            }
+
+            oCtx.restore();
+            rafId = requestAnimationFrame(tickCatch);
+          }
+          rafId = requestAnimationFrame(tickCatch);
+          return () => {
+            if (rafId) cancelAnimationFrame(rafId);
+            oCanvas.removeEventListener("pointermove", onMove);
+            oCanvas.removeEventListener("pointerdown", onDown);
+          };
+        } else {
+          // Static Dichoptic Shape Matching
+          const allShapes = ["star", "heart", "triangle", "square", "diamond", "moon", "flower"];
+          const candCount = lvl <= 2 ? 4 : lvl <= 4 ? 5 : 6;
+          let targetShape = "";
+          let cands = [];
+          let boxes = [];
+          let roundStart = Date.now();
+          let flashMsg = null;
+
+          function setupMatchRound() {
+            const picked = shuffle(allShapes).slice(0, candCount);
+            targetShape = picked[0];
+            cands = shuffle(picked);
+            const cols = candCount <= 4 ? 4 : 3;
+            const rows = candCount <= 4 ? 1 : 2;
+            const cellW = 150, cellH = 116;
+            const gapX = 28, gapY = 22;
+            const totalW = cols * cellW + (cols - 1) * gapX;
+            const sx = (LW - totalW) / 2;
+            const sy = rows === 1 ? 268 : 225;
+            boxes = cands.map((sh, i) => {
+              const r = Math.floor(i / cols);
+              const c = i % cols;
+              return { shape: sh, x: sx + c * (cellW + gapX), y: sy + r * (cellH + gapY), w: cellW, h: cellH };
+            });
+            roundStart = Date.now();
+          }
+          setupMatchRound();
+
+          const onTapMatch = (e) => {
+            if (round >= totalRounds) return;
+            const pt = toOpticsXY(e.clientX, e.clientY);
+            const hit = boxes.find((b) => pt.x >= b.x && pt.x <= b.x + b.w && pt.y >= b.y && pt.y <= b.y + b.h);
+            if (!hit) return;
+            if (hit.shape === targetShape) {
+              reactionMsList.push(Date.now() - roundStart);
+              correctCount += 1;
+              AudioFX.correct();
+              flashMsg = { text: "配對成功！", until: performance.now() + 500 };
+              round += 1;
+              if (round >= totalRounds) setTimeout(() => { if (activeModal === "optics") finishOptics(); }, 500);
+              else {
+                progEl.textContent = round + 1;
+                setTimeout(() => { if (activeModal === "optics") setupMatchRound(); }, 400);
+              }
+            } else {
+              AudioFX.wrong();
+              flashMsg = { text: "再仔細看看兩眼的形狀喔", until: performance.now() + 650 };
+            }
+          };
+          oCanvas.addEventListener("pointerdown", onTapMatch);
+
+          function tickMatch(now) {
+            if (activeModal !== "optics") return;
+            const col = getEffectiveOpticsColors();
+            oCtx.save();
+            oCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            oCtx.fillStyle = col.bgHex;
+            oCtx.fillRect(0, 0, LW, LH);
+            drawFusionLockBorder(oCtx, LW, LH, state.settings.optics.bgMode);
+
+            // Top neutral reference box with Eye-A prompt shape
+            oCtx.strokeStyle = "#808080"; oCtx.lineWidth = 3;
+            roundRectPath(oCtx, LW / 2 - 86, 46, 172, 128, 18); oCtx.stroke();
+            drawOpticShape(oCtx, targetShape, LW / 2, 110, 44, col.promptColor);
+
+            // Neutral divider arrow
+            oCtx.fillStyle = "#808080";
+            oCtx.font = "bold 20px sans-serif";
+            oCtx.textAlign = "center";
+            oCtx.fillText("▼", LW / 2, 200);
+
+            // Candidate shapes drawn strictly in Eye-B target color
+            boxes.forEach((b) => {
+              oCtx.strokeStyle = "#808080"; oCtx.lineWidth = 2.5;
+              roundRectPath(oCtx, b.x, b.y, b.w, b.h, 16); oCtx.stroke();
+              drawOpticShape(oCtx, b.shape, b.x + b.w / 2, b.y + b.h / 2, 36, col.targetColor);
+            });
+
+            if (flashMsg && now < flashMsg.until) {
+              oCtx.fillStyle = "#808080";
+              oCtx.font = "bold 22px sans-serif";
+              oCtx.fillText(flashMsg.text, LW / 2, LH - 32);
+            }
+            oCtx.restore();
+            rafId = requestAnimationFrame(tickMatch);
+          }
+          rafId = requestAnimationFrame(tickMatch);
+          return () => {
+            if (rafId) cancelAnimationFrame(rafId);
+            oCanvas.removeEventListener("pointerdown", onTapMatch);
+          };
+        }
+      });
+    }
+
+    function renderQuickCalibDrawer(container, onChange) {
+      const o = state.settings.optics;
+      container.innerHTML = `
+        <div class="flex flex-wrap items-center gap-2">
+          ${Object.entries(ANAGLYPH_PRESETS).map(([k, p]) => `
+            <button data-qpre="${k}" class="vp-btn min-h-[36px] text-xs px-3 ${o.preset === k ? "vp-btn-active" : ""}">${p.label}</button>
+          `).join("")}
+          <label class="flex items-center gap-1.5 text-xs font-bold ml-auto">
+            <input id="qSwap" type="checkbox" ${o.swapEyes ? "checked" : ""} class="w-4 h-4 accent-[#4858a1]" />
+            對調雙眼任務
+          </label>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs font-bold pt-1">
+          <label class="flex items-center gap-2">眼 A 色 <input id="qColA" type="color" value="${o.eyeAColor}" class="w-9 h-7 rounded cursor-pointer border" /> <span class="font-mono">${o.eyeAColor}</span></label>
+          <label class="flex items-center gap-2">眼 B 色 <input id="qColB" type="color" value="${o.eyeBColor}" class="w-9 h-7 rounded cursor-pointer border" /> <span class="font-mono">${o.eyeBColor}</span></label>
+          <label class="flex items-center gap-2">主視眼對比 <input id="qContrast" type="range" min="30" max="100" value="${o.dominantContrast}" class="vp-slider flex-1" /> <span id="qConVal" class="tabular-nums w-9 text-right">${o.dominantContrast}%</span></label>
+        </div>
+      `;
+      container.querySelectorAll("[data-qpre]").forEach((b) => {
+        b.addEventListener("click", () => {
+          const p = ANAGLYPH_PRESETS[b.dataset.qpre];
+          o.preset = b.dataset.qpre; o.bgMode = p.bgMode; o.eyeAColor = p.eyeAColor; o.eyeBColor = p.eyeBColor;
+          saveState(); onChange(); renderQuickCalibDrawer(container, onChange);
+        });
+      });
+      container.querySelector("#qSwap").addEventListener("change", (e) => { o.swapEyes = e.target.checked; saveState(); onChange(); });
+      container.querySelector("#qColA").addEventListener("input", (e) => { o.eyeAColor = e.target.value; o.preset = "custom"; saveState(); onChange(); });
+      container.querySelector("#qColB").addEventListener("input", (e) => { o.eyeBColor = e.target.value; o.preset = "custom"; saveState(); onChange(); });
+      container.querySelector("#qContrast").addEventListener("input", (e) => {
+        o.dominantContrast = Number(e.target.value);
+        container.querySelector("#qConVal").textContent = o.dominantContrast + "%";
+        saveState(); onChange();
+      });
+    }
+
+    // =========================================================================
+    // 10. FURNITURE SHOP (橡木傢俬店)
+    // =========================================================================
+    function openFurnitureShop() {
+      let activeCat = "all";
+      const cats = [
+        { id: "all", label: "全部" },
+        { id: "plant", label: "花園植物" },
+        { id: "furniture", label: "休閒傢俬" },
+        { id: "decor", label: "景觀燈飾" },
+      ];
+
+      function render() {
+        const list = activeCat === "all" ? FURNITURE : FURNITURE.filter((f) => f.cat === activeCat);
+        const html = `
+          <div class="vp-panel vp-pop w-full max-w-4xl max-h-[92vh] flex flex-col p-4 sm:p-5 gap-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <span class="text-3xl">🪑</span>
+                <div>
+                  <h2 class="text-xl font-extrabold leading-tight">橡木傢俬店</h2>
+                  <div class="text-xs font-bold text-[#6e5540]">用視覺訓練賺到的金幣，佈置專屬晴空莊園吧！</div>
+                </div>
+              </div>
+              <div class="flex items-center gap-2">
+                <div class="vp-hud-pill px-3.5 py-1.5 text-sm font-extrabold text-[#7d4e07]" style="background:#fff6d6;border-color:#d49725;">
+                  🪙 <span class="tabular-nums">${state.profile.coins}</span>
+                </div>
+                <button id="btnShopDecorate" class="vp-btn vp-btn-green min-h-[40px] px-3 text-xs">去佈置莊園</button>
+                <button id="btnCloseModal" class="vp-btn min-h-[40px] px-3 text-xs">離開</button>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2 overflow-x-auto pb-1">
+              ${cats.map((c) => `
+                <button data-cat="${c.id}" class="vp-btn min-h-[38px] text-xs px-4 ${activeCat === c.id ? "vp-btn-active" : ""}">${c.label}</button>
+              `).join("")}
+            </div>
+
+            <div class="vp-scroll flex-1 overflow-y-auto grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 p-1">
+              ${list.map((f) => {
+                const owned = (state.inventory[f.id] || 0) + state.placedItems.filter((p) => p.itemId === f.id).length;
+                const canBuy = state.profile.coins >= f.price;
+                return `<div class="vp-card p-3 flex flex-col items-center text-center gap-2">
+                  <div class="relative w-20 h-20 rounded-2xl bg-[#f4f9ee] border border-[#dcebd2] flex items-center justify-center">
+                    <img src="${renderFurnitureDataURL(f.id, 110)}" alt="${esc(f.name)}" class="w-16 h-16 object-contain" />
+                    ${owned > 0 ? `<span class="absolute -top-1.5 -right-1.5 px-2 py-0.5 rounded-full text-xs font-extrabold bg-[#56a85c] text-white">已擁有 ${owned}</span>` : ""}
+                  </div>
+                  <div class="space-y-0.5">
+                    <div class="font-extrabold text-sm">${esc(f.name)}</div>
+                    <div class="text-xs text-[#6e5540]">${esc(f.desc)}</div>
+                  </div>
+                  <button data-buy="${f.id}" class="vp-btn vp-btn-gold w-full min-h-[40px] text-xs" ${canBuy ? "" : "disabled"}>
+                    🪙 ${f.price} 購買
+                  </button>
+                </div>`;
+              }).join("")}
+            </div>
+          </div>
+        `;
+        openModal("furniture", html, (root) => {
+          root.querySelector("#btnCloseModal").addEventListener("click", () => { AudioFX.click(); closeModal(); });
+          root.querySelector("#btnShopDecorate").addEventListener("click", () => {
+            AudioFX.click(); closeModal(); toggleDecorMode(true);
+          });
+          root.querySelectorAll("[data-cat]").forEach((btn) => {
+            btn.addEventListener("click", () => { AudioFX.click(); activeCat = btn.dataset.cat; render(); });
+          });
+          root.querySelectorAll("[data-buy]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const f = FURNITURE_MAP[btn.dataset.buy];
+              if (!f || state.profile.coins < f.price) return;
+              state.profile.coins -= f.price;
+              state.inventory[f.id] = (state.inventory[f.id] || 0) + 1;
+              AudioFX.coin();
+              saveState();
+              showToast(`成功購買「${f.name}」！`, "🎁");
+              render();
+            });
+          });
+        });
+      }
+      render();
+    }
+
+    // =========================================================================
+    // 11. OPTOMETRIST DASHBOARD (PIN GATE + RECORDS / SETTINGS / CALIBRATION)
+    // =========================================================================
+    document.getElementById("btnOptometrist").addEventListener("click", () => {
+      if (activeModal) return;
+      AudioFX.click();
+      openPinGate();
+    });
+
+    function openPinGate() {
+      let entered = "";
+      function renderPin(err = "") {
+        const dots = [0, 1, 2, 3].map((i) =>
+          `<div class="w-10 h-10 rounded-full border-2 border-[#4858a1] flex items-center justify-center text-xl font-extrabold ${i < entered.length ? "bg-[#4858a1] text-white" : "bg-white"}">${i < entered.length ? "•" : ""}</div>`
+        ).join("");
+        const html = `
+          <div class="vp-panel vp-pop w-full max-w-sm p-6 text-center space-y-4">
+            <div class="flex items-center justify-between">
+              <h2 class="text-lg font-extrabold">👩‍⚕️ 視光師專區鎖定</h2>
+              <button id="btnCloseModal" class="vp-btn min-h-[36px] px-3 text-xs">關閉</button>
+            </div>
+            <div class="text-xs font-bold text-[#6e5540]">請輸入 4 位數密碼（原型預設密碼：${esc(state.optometristPin)}）</div>
+            <div class="flex items-center justify-center gap-3">${dots}</div>
+            ${err ? `<div class="text-xs font-bold text-[#d9534f]">${esc(err)}</div>` : `<div class="h-4"></div>`}
+            <div class="grid grid-cols-3 gap-2.5 max-w-[260px] mx-auto">
+              ${[1, 2, 3, 4, 5, 6, 7, 8, 9, "C", 0, "⌫"].map((k) => `
+                <button data-key="${k}" class="vp-btn min-h-[54px] text-lg font-extrabold">${k}</button>
+              `).join("")}
+            </div>
+          </div>
+        `;
+        openModal("pin", html, (root) => {
+          root.querySelector("#btnCloseModal").addEventListener("click", () => { AudioFX.click(); closeModal(); });
+          root.querySelectorAll("[data-key]").forEach((b) => {
+            b.addEventListener("click", () => {
+              const k = b.dataset.key;
+              AudioFX.click();
+              if (k === "C") entered = "";
+              else if (k === "⌫") entered = entered.slice(0, -1);
+              else if (entered.length < 4) entered += k;
+              if (entered.length === 4) {
+                if (entered === state.optometristPin) {
+                  openOptometristPanel();
+                  return;
+                } else {
+                  AudioFX.wrong();
+                  entered = "";
+                  renderPin("密碼不正確，請再試一次");
+                  return;
+                }
+              }
+              renderPin();
+            });
+          });
+        });
+      }
+      renderPin();
+    }
+
+    function openOptometristPanel() {
+      let tab = "records";
+      let filterGame = "all";
+      let confirmClear = false;
+      let calibRaf = null;
+
+      function stopCalibLoop() {
+        if (calibRaf) { cancelAnimationFrame(calibRaf); calibRaf = null; }
+      }
+
+      function exportCSV() {
+        const header = ["時間", "店舖", "模式", "難度", "題數", "答對數", "準確率(%)", "平均反應(秒)", "時長(秒)", "獲得金幣", "備註"];
+        const rows = state.records.map((r) => [
+          formatTime(r.timestamp), r.gameLabel, r.modeLabel, `Lv.${r.level}`,
+          r.trials, r.correct, r.firstTryAccuracy, (r.avgReactionMs / 1000).toFixed(2),
+          r.durationSec, r.coinsEarned, r.details || "",
+        ].map((v) => `"${String(v).replace(/"/g, '""')}"`).join(","));
+        const csv = "\uFEFF" + [header.join(","), ...rows].join("\n");
+        const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `晴空視覺莊園_${state.profile.childName}_練習紀錄.csv`;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast("已匯出 CSV 報表！", "📄");
+      }
+
+      function render() {
+        stopCalibLoop();
+        const totalSessions = state.records.length;
+        const totalMin = (state.records.reduce((s, r) => s + r.durationSec, 0) / 60).toFixed(1);
+        const avgAcc = totalSessions ? Math.round(state.records.reduce((s, r) => s + r.firstTryAccuracy, 0) / totalSessions) : 0;
+        const todaySessions = state.records.filter((r) => sameDay(r.timestamp, Date.now())).length;
+
+        const bodyHtml = tab === "records" ? renderRecordsTab() : tab === "settings" ? renderSettingsTab() : renderCalibTab();
+
+        function renderRecordsTab() {
+          const filtered = filterGame === "all" ? state.records : state.records.filter((r) => r.game === filterGame);
+          const perShop = ["grocery", "bakery", "optics"].map((g) => {
+            const rs = state.records.filter((r) => r.game === g);
+            const acc = rs.length ? Math.round(rs.reduce((s, r) => s + r.firstTryAccuracy, 0) / rs.length) : 0;
+            return { g, label: GAME_LABELS[g], count: rs.length, acc };
+          });
+          return `
+            <div class="space-y-4">
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                <div class="vp-card p-3"><div class="text-xs font-bold text-[#6e5540]">總訓練場次</div><div class="text-2xl font-extrabold tabular-nums text-[#4a321b]">${totalSessions}</div></div>
+                <div class="vp-card p-3"><div class="text-xs font-bold text-[#6e5540]">總練習時間</div><div class="text-2xl font-extrabold tabular-nums text-[#a06b39]">${totalMin} <span class="text-xs">分</span></div></div>
+                <div class="vp-card p-3"><div class="text-xs font-bold text-[#6e5540]">平均準確率</div><div class="text-2xl font-extrabold tabular-nums text-[#387c3e]">${avgAcc}%</div></div>
+                <div class="vp-card p-3"><div class="text-xs font-bold text-[#6e5540]">今日完成</div><div class="text-2xl font-extrabold tabular-nums text-[#4858a1]">${todaySessions} <span class="text-xs">場</span></div></div>
+              </div>
+              <div class="vp-card p-3.5 space-y-2">
+                <div class="text-sm font-extrabold">各店舖表現總覽</div>
+                ${perShop.map((p) => `
+                  <div class="flex items-center gap-3 text-xs font-bold">
+                    <div class="w-24 shrink-0">${p.label}</div>
+                    <div class="flex-1 h-3 rounded-full bg-[#efe4ce] overflow-hidden">
+                      <div class="h-full bg-[#56a85c] transition-all" style="width:${p.acc}%"></div>
+                    </div>
+                    <div class="w-24 text-right tabular-nums">${p.count} 場 · ${p.acc}%</div>
+                  </div>
+                `).join("")}
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  ${[["all", "全部"], ["grocery", "雜貨店"], ["bakery", "麵包店"], ["optics", "眼鏡屋"]].map(([k, l]) => `
+                    <button data-flt="${k}" class="vp-btn min-h-[34px] text-xs px-3 ${filterGame === k ? "vp-btn-active" : ""}">${l}</button>
+                  `).join("")}
+                </div>
+                <div class="flex items-center gap-2">
+                  <button id="btnExportCsv" class="vp-btn vp-btn-green min-h-[36px] text-xs px-3" ${state.records.length ? "" : "disabled"}>📥 匯出 CSV 報表</button>
+                  <button id="btnClearRec" class="vp-btn vp-btn-danger min-h-[36px] text-xs px-3" ${state.records.length ? "" : "disabled"}>${confirmClear ? "確定清除？" : "清除紀錄"}</button>
+                </div>
+              </div>
+              <div class="vp-card overflow-x-auto">
+                ${filtered.length === 0 ? `<div class="p-6 text-center text-sm font-bold text-[#6e5540]">尚無練習紀錄。完成任一店舖的訓練後，數據會自動出現在這裡！</div>` : `
+                  <table class="w-full text-left text-xs min-w-[600px]">
+                    <thead class="bg-[#f5ebd6] text-[#5c4026]">
+                      <tr>
+                        <th class="p-2.5">時間</th><th class="p-2.5">店舖</th><th class="p-2.5">模式</th>
+                        <th class="p-2.5">難度</th><th class="p-2.5">準確率</th><th class="p-2.5">平均反應</th><th class="p-2.5">時長</th>
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-[#eee2c8]">
+                      ${filtered.map((r) => `
+                        <tr>
+                          <td class="p-2.5 tabular-nums whitespace-nowrap">${esc(formatTime(r.timestamp))}</td>
+                          <td class="p-2.5 font-bold whitespace-nowrap">${esc(r.gameLabel)}</td>
+                          <td class="p-2.5 whitespace-nowrap">${esc(r.modeLabel)}</td>
+                          <td class="p-2.5 tabular-nums">Lv.${r.level}</td>
+                          <td class="p-2.5 font-extrabold tabular-nums ${r.firstTryAccuracy >= 80 ? "text-[#387c3e]" : "text-[#a6671a]"}">${r.firstTryAccuracy}% (${r.correct}/${r.trials})</td>
+                          <td class="p-2.5 tabular-nums">${(r.avgReactionMs / 1000).toFixed(1)}s</td>
+                          <td class="p-2.5 tabular-nums">${r.durationSec}s</td>
+                        </tr>
+                      `).join("")}
+                    </tbody>
+                  </table>
+                `}
+              </div>
+            </div>
+          `;
+        }
+
+        function renderSettingsTab() {
+          const g = state.settings.grocery;
+          const b = state.settings.bakery;
+          const o = state.settings.optics;
+          return `
+            <div class="space-y-3.5 text-sm">
+              <div class="vp-card p-4 grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
+                <label class="space-y-1">
+                  <span class="text-xs font-bold text-[#6e5540]">兒童姓名／暱稱</span>
+                  <input id="setChildName" type="text" maxlength="12" value="${esc(state.profile.childName)}" class="w-full h-10 px-3 rounded-xl border-2 border-[#d9c49d] font-bold bg-[#fffdf7]" />
+                </label>
+                <label class="space-y-1">
+                  <span class="text-xs font-bold text-[#6e5540]">視光師密碼（4位數字）</span>
+                  <input id="setPin" type="text" inputmode="numeric" maxlength="4" value="${esc(state.optometristPin)}" class="w-full h-10 px-3 rounded-xl border-2 border-[#d9c49d] font-mono font-bold bg-[#fffdf7]" />
+                </label>
+                <button id="btnBonusCoins" class="vp-btn vp-btn-gold h-10 text-xs">🎁 獎勵 +50 金幣（鼓勵）</button>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                <div class="vp-card p-4 space-y-2.5">
+                  <div class="font-extrabold text-base">🌰 松果雜貨店</div>
+                  <label class="block text-xs font-bold">預設難度：Lv.<span id="lblGLv">${g.level}</span>
+                    <input id="setGLv" type="range" min="1" max="5" value="${g.level}" class="vp-slider w-full mt-1" />
+                  </label>
+                  <label class="block text-xs font-bold">每場題數
+                    <select id="setGRounds" class="w-full h-9 mt-1 px-2 rounded-lg border-2 border-[#d9c49d] bg-white">${[4,6,8,10,12].map(n => `<option value="${n}" ${g.rounds===n?"selected":""}>${n} 題</option>`).join("")}</select>
+                  </label>
+                  <label class="block text-xs font-bold">訓練模式
+                    <select id="setGMode" class="w-full h-9 mt-1 px-2 rounded-lg border-2 border-[#d9c49d] bg-white">
+                      ${Object.entries(MODE_LABELS.grocery).map(([k,l]) => `<option value="${k}" ${g.mode===k?"selected":""}>${l}</option>`).join("")}
+                    </select>
+                  </label>
+                  <label class="block text-xs font-bold">視標／圖案大小
+                    <select id="setGSize" class="w-full h-9 mt-1 px-2 rounded-lg border-2 border-[#d9c49d] bg-white">
+                      <option value="large" ${g.targetSize==="large"?"selected":""}>大（低齡／初學）</option>
+                      <option value="medium" ${g.targetSize==="medium"?"selected":""}>中（標準）</option>
+                      <option value="small" ${g.targetSize==="small"?"selected":""}>小（進階精細）</option>
+                    </select>
+                  </label>
+                </div>
+
+                <div class="vp-card p-4 space-y-2.5">
+                  <div class="font-extrabold text-base">🥐 暖暖麵包店</div>
+                  <label class="block text-xs font-bold">預設難度：Lv.<span id="lblBLv">${b.level}</span>
+                    <input id="setBLv" type="range" min="1" max="5" value="${b.level}" class="vp-slider w-full mt-1" />
+                  </label>
+                  <label class="block text-xs font-bold">每場題數
+                    <select id="setBRounds" class="w-full h-9 mt-1 px-2 rounded-lg border-2 border-[#d9c49d] bg-white">${[3,4,5,6,8].map(n => `<option value="${n}" ${b.rounds===n?"selected":""}>${n} 題</option>`).join("")}</select>
+                  </label>
+                  <label class="block text-xs font-bold">訓練模式
+                    <select id="setBMode" class="w-full h-9 mt-1 px-2 rounded-lg border-2 border-[#d9c49d] bg-white">
+                      ${Object.entries(MODE_LABELS.bakery).map(([k,l]) => `<option value="${k}" ${b.mode===k?"selected":""}>${l}</option>`).join("")}
+                    </select>
+                  </label>
+                  <label class="block text-xs font-bold">記憶停留秒數（0＝依難度自動）
+                    <input id="setBTime" type="number" min="0" max="15" step="0.5" value="${b.showTimeSec}" class="w-full h-9 mt-1 px-2.5 rounded-lg border-2 border-[#d9c49d] bg-white" />
+                  </label>
+                </div>
+
+                <div class="vp-card p-4 space-y-2.5">
+                  <div class="font-extrabold text-base">👓 星光眼鏡屋</div>
+                  <label class="block text-xs font-bold">預設難度：Lv.<span id="lblOLv">${o.level}</span>
+                    <input id="setOLv" type="range" min="1" max="5" value="${o.level}" class="vp-slider w-full mt-1" />
+                  </label>
+                  <label class="block text-xs font-bold">每場題數
+                    <select id="setORounds" class="w-full h-9 mt-1 px-2 rounded-lg border-2 border-[#d9c49d] bg-white">${[4,6,8,10,12].map(n => `<option value="${n}" ${o.rounds===n?"selected":""}>${n} 題</option>`).join("")}</select>
+                  </label>
+                  <label class="block text-xs font-bold">雙眼訓練模式
+                    <select id="setOMode" class="w-full h-9 mt-1 px-2 rounded-lg border-2 border-[#d9c49d] bg-white">
+                      ${Object.entries(MODE_LABELS.optics).map(([k,l]) => `<option value="${k}" ${o.mode===k?"selected":""}>${l}</option>`).join("")}
+                    </select>
+                  </label>
+                  <div class="text-xs text-[#6e5540] pt-1">濾鏡顏色與主視眼對比平衡請至「紅藍／紅綠眼鏡校準」分頁微調。</div>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        function renderCalibTab() {
+          const o = state.settings.optics;
+          const rgbA = hexToRgb(o.eyeAColor);
+          const rgbB = hexToRgb(o.eyeBColor);
+          return `
+            <div class="space-y-3.5 text-xs">
+              <div class="vp-card p-3.5 space-y-2.5">
+                <div class="font-extrabold text-sm">快速濾鏡預設</div>
+                <div class="flex flex-wrap gap-2">
+                  ${Object.entries(ANAGLYPH_PRESETS).map(([k, p]) => `
+                    <button data-cpre="${k}" class="vp-btn min-h-[38px] text-xs px-3 ${o.preset === k ? "vp-btn-active" : ""}">${p.label}</button>
+                  `).join("")}
+                  <div class="flex items-center gap-1.5 ml-auto">
+                    <span class="font-bold text-[#6e5540]">底色：</span>
+                    <button data-bg="white" class="vp-btn min-h-[36px] px-3 text-xs ${o.bgMode==="white"?"vp-btn-active":""}">白底消像</button>
+                    <button data-bg="black" class="vp-btn min-h-[36px] px-3 text-xs ${o.bgMode==="black"?"vp-btn-active":""}">黑底發光</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <div class="vp-card p-3.5 space-y-2">
+                  <div class="flex items-center justify-between font-extrabold text-sm">
+                    <span>眼 A（控制環／題目）</span>
+                    <label class="flex items-center gap-1.5 text-xs font-mono">
+                      <input id="cColA" type="color" value="${o.eyeAColor}" class="w-8 h-7 rounded cursor-pointer border" />
+                      <span id="cHexA">${o.eyeAColor}</span>
+                    </label>
+                  </div>
+                  ${["r","g","b"].map((ch) => `
+                    <label class="flex items-center gap-2 font-bold">${ch.toUpperCase()}
+                      <input data-rgb="a_${ch}" type="range" min="0" max="255" value="${rgbA[ch]}" class="vp-slider flex-1" />
+                      <span id="val_a_${ch}" class="w-8 text-right tabular-nums">${rgbA[ch]}</span>
+                    </label>
+                  `).join("")}
+                </div>
+
+                <div class="vp-card p-3.5 space-y-2">
+                  <div class="flex items-center justify-between font-extrabold text-sm">
+                    <span>眼 B（目標星／選項）</span>
+                    <label class="flex items-center gap-1.5 text-xs font-mono">
+                      <input id="cColB" type="color" value="${o.eyeBColor}" class="w-8 h-7 rounded cursor-pointer border" />
+                      <span id="cHexB">${o.eyeBColor}</span>
+                    </label>
+                  </div>
+                  ${["r","g","b"].map((ch) => `
+                    <label class="flex items-center gap-2 font-bold">${ch.toUpperCase()}
+                      <input data-rgb="b_${ch}" type="range" min="0" max="255" value="${rgbB[ch]}" class="vp-slider flex-1" />
+                      <span id="val_b_${ch}" class="w-8 text-right tabular-nums">${rgbB[ch]}</span>
+                    </label>
+                  `).join("")}
+                </div>
+              </div>
+
+              <div class="vp-card p-3.5 flex flex-wrap items-center justify-between gap-4">
+                <label class="flex items-center gap-2 font-extrabold text-sm cursor-pointer">
+                  <input id="cSwap" type="checkbox" ${o.swapEyes ? "checked" : ""} class="w-5 h-5 accent-[#4858a1]" />
+                  <span>對調雙眼任務角色</span>
+                </label>
+                <label class="flex items-center gap-2.5 flex-1 min-w-[240px] font-bold">
+                  <span class="whitespace-nowrap">主視眼／眼 A 對比度：</span>
+                  <input id="cContrast" type="range" min="30" max="100" value="${o.dominantContrast}" class="vp-slider flex-1" />
+                  <span id="cConVal" class="w-10 text-right tabular-nums font-extrabold">${o.dominantContrast}%</span>
+                </label>
+              </div>
+
+              <div class="vp-card p-3.5 space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="font-extrabold text-sm">即時濾鏡消像預覽（含雙眼融像鎖定框）</div>
+                  <div class="text-xs text-[#6e5540]">請分別遮住單眼微調 RGB，直到對應異色圖案完全融入底色、幾乎看不見殘影（ghosting）為止。</div>
+                </div>
+                <canvas id="calibPreview" class="w-full max-w-[640px] mx-auto block rounded-xl border-2 border-[#7a7a7a]" style="aspect-ratio:16/7;"></canvas>
+              </div>
+            </div>
+          `;
+        }
+
+        const html = `
+          <div class="vp-panel vp-pop w-full max-w-4xl max-h-[92vh] flex flex-col p-4 sm:p-5 gap-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <span class="text-2xl">👩‍⚕️</span>
+                <div>
+                  <h2 class="text-xl font-extrabold leading-tight">視光師專區 · ${esc(state.profile.childName)}</h2>
+                  <div class="text-xs font-bold text-[#6e5540]">檢視練習紀錄、調整難度與校準紅藍／紅綠眼鏡消像參數</div>
+                </div>
+              </div>
+              <button id="btnCloseModal" class="vp-btn min-h-[40px] px-3 text-xs">返回莊園</button>
+            </div>
+
+            <div class="flex items-center gap-2 overflow-x-auto pb-1 border-b border-[#e8d9be]">
+              <button data-tab="records" class="vp-btn min-h-[40px] text-xs px-4 ${tab==="records"?"vp-btn-active":""}">📊 練習紀錄</button>
+              <button data-tab="settings" class="vp-btn min-h-[40px] text-xs px-4 ${tab==="settings"?"vp-btn-active":""}">⚙️ 難度與個案設定</button>
+              <button data-tab="calibration" class="vp-btn min-h-[40px] text-xs px-4 ${tab==="calibration"?"vp-btn-active":""}">👓 紅藍／紅綠眼鏡校準</button>
+            </div>
+
+            <div class="vp-scroll flex-1 overflow-y-auto pr-1">${bodyHtml}</div>
+          </div>
+        `;
+
+        openModal("optometrist", html, (root) => {
+          root.querySelector("#btnCloseModal").addEventListener("click", () => { stopCalibLoop(); AudioFX.click(); closeModal(); });
+          root.querySelectorAll("[data-tab]").forEach((b) => {
+            b.addEventListener("click", () => { AudioFX.click(); tab = b.dataset.tab; confirmClear = false; render(); });
+          });
+
+          if (tab === "records") {
+            root.querySelectorAll("[data-flt]").forEach((b) => {
+              b.addEventListener("click", () => { AudioFX.click(); filterGame = b.dataset.flt; render(); });
+            });
+            root.querySelector("#btnExportCsv")?.addEventListener("click", exportCSV);
+            root.querySelector("#btnClearRec")?.addEventListener("click", () => {
+              if (!confirmClear) { confirmClear = true; render(); return; }
+              state.records = []; confirmClear = false; saveState(); showToast("已清除所有練習紀錄", "🗑️"); render();
+            });
+          } else if (tab === "settings") {
+            const g = state.settings.grocery, b = state.settings.bakery, o = state.settings.optics;
+            root.querySelector("#setChildName").addEventListener("input", (e) => { state.profile.childName = e.target.value.trim() || "小晴"; saveState(); });
+            root.querySelector("#setPin").addEventListener("input", (e) => {
+              const v = e.target.value.replace(/\D/g, "").slice(0, 4);
+              e.target.value = v;
+              if (v.length === 4) { state.optometristPin = v; saveState(); showToast("已更新視光師密碼", "🔒"); }
+            });
+            root.querySelector("#btnBonusCoins").addEventListener("click", () => {
+              state.profile.coins += 50; saveState(); AudioFX.coin(); showToast("已獎勵 +50 金幣！", "🎉");
+            });
+            root.querySelector("#setGLv").addEventListener("input", (e) => { g.level = Number(e.target.value); root.querySelector("#lblGLv").textContent = g.level; saveState(); });
+            root.querySelector("#setGRounds").addEventListener("change", (e) => { g.rounds = Number(e.target.value); saveState(); });
+            root.querySelector("#setGMode").addEventListener("change", (e) => { g.mode = e.target.value; saveState(); });
+            root.querySelector("#setGSize").addEventListener("change", (e) => { g.targetSize = e.target.value; saveState(); });
+
+            root.querySelector("#setBLv").addEventListener("input", (e) => { b.level = Number(e.target.value); root.querySelector("#lblBLv").textContent = b.level; saveState(); });
+            root.querySelector("#setBRounds").addEventListener("change", (e) => { b.rounds = Number(e.target.value); saveState(); });
+            root.querySelector("#setBMode").addEventListener("change", (e) => { b.mode = e.target.value; saveState(); });
+            root.querySelector("#setBTime").addEventListener("input", (e) => { b.showTimeSec = Math.max(0, Number(e.target.value) || 0); saveState(); });
+
+            root.querySelector("#setOLv").addEventListener("input", (e) => { o.level = Number(e.target.value); root.querySelector("#lblOLv").textContent = o.level; saveState(); });
+            root.querySelector("#setORounds").addEventListener("change", (e) => { o.rounds = Number(e.target.value); saveState(); });
+            root.querySelector("#setOMode").addEventListener("change", (e) => { o.mode = e.target.value; saveState(); });
+          } else {
+            const o = state.settings.optics;
+            const pv = root.querySelector("#calibPreview");
+            const pCtx = pv.getContext("2d");
+            const PW = 640, PH = 280;
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            pv.width = PW * dpr; pv.height = PH * dpr;
+
+            function drawPreview() {
+              if (!pv.isConnected) return;
+              const col = getEffectiveOpticsColors();
+              pCtx.save();
+              pCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+              pCtx.fillStyle = col.bgHex;
+              pCtx.fillRect(0, 0, PW, PH);
+              drawFusionLockBorder(pCtx, PW, PH, o.bgMode);
+
+              // Eye A preview (left side: circle + star)
+              pCtx.strokeStyle = col.promptColor; pCtx.lineWidth = 6;
+              pCtx.beginPath(); pCtx.arc(200, 138, 48, 0, Math.PI * 2); pCtx.stroke();
+              drawOpticShape(pCtx, "star", 200, 138, 28, col.promptColor);
+
+              // Eye B preview (right side: moon + diamond)
+              drawOpticShape(pCtx, "moon", 440, 138, 46, col.targetColor);
+              drawOpticShape(pCtx, "diamond", 320, 138, 24, col.targetColor);
+
+              // Neutral gray labels
+              pCtx.fillStyle = "#808080";
+              pCtx.font = "bold 15px sans-serif";
+              pCtx.textAlign = "center";
+              pCtx.fillText(o.swapEyes ? "眼 B（對調）" : "眼 A（控制環）", 200, 224);
+              pCtx.fillText(o.swapEyes ? "眼 A（對調）" : "眼 B（目標）", 440, 224);
+              pCtx.restore();
+            }
+            drawPreview();
+
+            root.querySelectorAll("[data-cpre]").forEach((b) => {
+              b.addEventListener("click", () => {
+                const p = ANAGLYPH_PRESETS[b.dataset.cpre];
+                o.preset = b.dataset.cpre; o.bgMode = p.bgMode; o.eyeAColor = p.eyeAColor; o.eyeBColor = p.eyeBColor;
+                saveState(); AudioFX.click(); render();
+              });
+            });
+            root.querySelectorAll("[data-bg]").forEach((b) => {
+              b.addEventListener("click", () => { o.bgMode = b.dataset.bg; o.preset = "custom"; saveState(); AudioFX.click(); render(); });
+            });
+            root.querySelector("#cColA").addEventListener("input", (e) => {
+              o.eyeAColor = e.target.value; o.preset = "custom"; saveState();
+              root.querySelector("#cHexA").textContent = o.eyeAColor;
+              const rgb = hexToRgb(o.eyeAColor);
+              ["r","g","b"].forEach((ch) => {
+                root.querySelector(`[data-rgb="a_${ch}"]`).value = rgb[ch];
+                root.querySelector(`#val_a_${ch}`).textContent = rgb[ch];
+              });
+              drawPreview();
+            });
+            root.querySelector("#cColB").addEventListener("input", (e) => {
+              o.eyeBColor = e.target.value; o.preset = "custom"; saveState();
+              root.querySelector("#cHexB").textContent = o.eyeBColor;
+              const rgb = hexToRgb(o.eyeBColor);
+              ["r","g","b"].forEach((ch) => {
+                root.querySelector(`[data-rgb="b_${ch}"]`).value = rgb[ch];
+                root.querySelector(`#val_b_${ch}`).textContent = rgb[ch];
+              });
+              drawPreview();
+            });
+            root.querySelectorAll("[data-rgb]").forEach((sl) => {
+              sl.addEventListener("input", () => {
+                const [eye, ch] = sl.dataset.rgb.split("_");
+                const hexKey = eye === "a" ? "eyeAColor" : "eyeBColor";
+                const rgb = hexToRgb(o[hexKey]);
+                rgb[ch] = Number(sl.value);
+                o[hexKey] = rgbToHex(rgb.r, rgb.g, rgb.b);
+                o.preset = "custom";
+                root.querySelector(`#val_${eye}_${ch}`).textContent = rgb[ch];
+                root.querySelector(eye === "a" ? "#cColA" : "#cColB").value = o[hexKey];
+                root.querySelector(eye === "a" ? "#cHexA" : "#cHexB").textContent = o[hexKey];
+                saveState();
+                drawPreview();
+              });
+            });
+            root.querySelector("#cSwap").addEventListener("change", (e) => { o.swapEyes = e.target.checked; saveState(); drawPreview(); });
+            root.querySelector("#cContrast").addEventListener("input", (e) => {
+              o.dominantContrast = Number(e.target.value);
+              root.querySelector("#cConVal").textContent = o.dominantContrast + "%";
+              saveState(); drawPreview();
+            });
+          }
+
+          return stopCalibLoop;
+        });
+      }
+
+      render();
+    }
+  })();
+  </script>
+</body>
+</html>
